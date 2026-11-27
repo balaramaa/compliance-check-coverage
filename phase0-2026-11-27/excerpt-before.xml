@@ -1,0 +1,6 @@
+    </rule-result>
+    <rule-result idref="xccdf_org.ssgproject.content_rule_package_chrony_installed" role="full" time="2026-11-27T10:21:04-05:00" severity="medium" weight="1.000000">
+      <result>notselected</result>
+      <ident system="https://ncp.nist.gov/cce">CCE-89591-2</ident>
+    </rule-result>
+    <rule-result idref="xccdf_org.ssgproject.content_rule_service_chronyd_enabled" role="full" time="2026-11-27T10:21:04-05:00" severity="medium" weight="1.000000">

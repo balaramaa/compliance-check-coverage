@@ -1,0 +1,8 @@
+    </rule-result>
+    <rule-result idref="xccdf_org.ssgproject.content_rule_package_chrony_installed" role="full" time="2026-11-27T10:23:24-05:00" severity="medium" weight="1.000000">
+      <result>fail</result>
+      <ident system="https://ncp.nist.gov/cce">CCE-89591-2</ident>
+      <check system="http://oval.mitre.org/XMLSchema/oval-definitions-5">
+        <check-content-ref name="oval:ssg-package_chrony_installed:def:1" href="ssg-rhel10-oval.xml"/>
+      </check>
+    </rule-result>

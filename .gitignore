@@ -1,0 +1,7 @@
+*.tar.gz
+build/
+# raw scan output is regenerable from documented commands
+**/full-results/
+*-results.xml
+*-report.html
+guide-*.html
