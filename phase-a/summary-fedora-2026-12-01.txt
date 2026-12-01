@@ -1,0 +1,90 @@
+========================================================================
+test-scenario coverage measurement
+========================================================================
+date          : 2026-12-01
+content root  : /root/content
+content SHA   : 63db46f86de52486c7ca2cd430d478ce9c17e918
+product       : fedora
+build command : ./build_product fedora --render-test-scenarios
+
+profiles found: 9
+   cis                                        441 rule selections
+   cis_server_l1                              327 rule selections
+   cis_workstation_l1                         319 rule selections
+   cis_workstation_l2                         436 rule selections
+   cusp_fedora                                272 rule selections
+   default                                    532 rule selections
+   ospp                                       208 rule selections
+   pci-dss                                    121 rule selections
+   standard                                    76 rule selections
+
+DENOMINATOR: rules selected by at least one profile: 1105
+rendered test directories  : 972
+excluded from that count   : .test_done (not a directory), shared (shared helpers, not a rule)
+tested but selected by none: 0
+
+templates: 65 total, 44 ship scenarios, 21 do not
+
+scenario totals across all 1105 selected rules:
+   n_pass              3217
+   n_fail              4146
+   n_notapplicable        3
+   n_other_files        212
+
+status histogram:
+   tested_with_negative             955    86.4%
+   positive_only                     11     1.0%
+   notapplicable_only                 0     0.0%
+   scenarios_disabled_by_config       4     0.4%
+   scenarios_all_filtered            11     1.0%
+   no_scenarios_anywhere            124    11.2%
+   anomaly_unexplained                0     0.0%
+   TOTAL                           1105
+
+cause histogram (why negative evidence is absent):
+   has_negative_evidence            955    86.4%
+   config_restricted                 10     0.9%
+   platform_filtered                 14     1.3%
+   no_negative_authored               2     0.2%
+   never_authored                   124    11.2%
+   TOTAL                           1105
+
+HEADLINE: selected rules with at least one .fail.sh : 955
+HEADLINE: selected rules with NO negative evidence  : 150  (13.6%)
+
+per-profile: rules selected with no negative evidence
+   profile                  selected   no_neg      pct
+   cis                           441       10     2.3%
+   cis_server_l1                 327        8     2.4%
+   cis_workstation_l1            319        6     1.9%
+   cis_workstation_l2            436        9     2.1%
+   cusp_fedora                   272        2     0.7%
+   default                       532      121    22.7%
+   ospp                          208       16     7.7%
+   pci-dss                       121        5     4.1%
+   standard                       76        4     5.3%
+
+cross-tab: status x in_cis
+   status                           in_cis  not_cis
+   tested_with_negative                431      524
+   positive_only                         3        8
+   notapplicable_only                    0        0
+   scenarios_disabled_by_config          2        2
+   scenarios_all_filtered                4        7
+   no_scenarios_anywhere                 1      123
+   anomaly_unexplained                   0        0
+
+rules whose negative evidence was removed by configuration (10):
+   mount_option_boot_noauto                           tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   mount_option_var_nodev                             tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   mount_option_var_noexec                            tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   mount_option_var_nosuid                            tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   package_audit-libs_installed                       tmpl=3 rendered_pass=1 allow=[] deny=[package-installed-removed.fail.sh;package-removed.fail.sh]
+   package_openscap-scanner_installed                 tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_openssh-server_installed                   tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_policycoreutils_installed                  tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_talk-server_removed                        tmpl=3 rendered_pass=2 allow=[] deny=[package-installed.fail.sh]
+   service_bluetooth_disabled                         tmpl=2 rendered_pass=1 allow=[] deny=[service_enabled.fail.sh]
+
+wrote coverage-fedora-2026-12-01.csv  (1106 lines = 1 header + 1105 rows)
+

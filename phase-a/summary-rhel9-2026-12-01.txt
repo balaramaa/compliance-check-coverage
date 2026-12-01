@@ -1,0 +1,123 @@
+========================================================================
+test-scenario coverage measurement
+========================================================================
+date          : 2026-12-01
+content root  : /root/content
+content SHA   : 63db46f86de52486c7ca2cd430d478ce9c17e918
+product       : rhel9
+build command : ./build_product rhel9 --render-test-scenarios
+
+profiles found: 24
+   anssi_bp28_enhanced                        310 rule selections
+   anssi_bp28_high                            388 rule selections
+   anssi_bp28_intermediary                    227 rule selections
+   anssi_bp28_minimal                          40 rule selections
+   bsi                                        192 rule selections
+   ccn_advanced                               153 rule selections
+   ccn_basic                                  101 rule selections
+   ccn_intermediate                           140 rule selections
+   cis                                        401 rule selections
+   cis_server_l1                              295 rule selections
+   cis_workstation_l1                         288 rule selections
+   cis_workstation_l2                         395 rule selections
+   cui                                        396 rule selections
+   cui_enhanced                               399 rule selections
+   default                                    585 rule selections
+   e8                                          94 rule selections
+   hipaa                                      132 rule selections
+   iec_62443_sl1                              375 rule selections
+   iec_62443_sl2                              405 rule selections
+   ism_o                                      146 rule selections
+   ospp                                       141 rule selections
+   pci-dss                                    252 rule selections
+   stig                                       481 rule selections
+   stig_gui                                   477 rule selections
+
+DENOMINATOR: rules selected by at least one profile: 1544
+rendered test directories  : 1404
+excluded from that count   : .test_done (not a directory), shared (shared helpers, not a rule)
+tested but selected by none: 0
+
+templates: 65 total, 44 ship scenarios, 21 do not
+
+scenario totals across all 1544 selected rules:
+   n_pass              3821
+   n_fail              4792
+   n_notapplicable        4
+   n_other_files        229
+
+status histogram:
+   tested_with_negative            1389    90.0%
+   positive_only                     10     0.6%
+   notapplicable_only                 0     0.0%
+   scenarios_disabled_by_config       5     0.3%
+   scenarios_all_filtered            22     1.4%
+   no_scenarios_anywhere            118     7.6%
+   anomaly_unexplained                0     0.0%
+   TOTAL                           1544
+
+cause histogram (why negative evidence is absent):
+   has_negative_evidence           1389    90.0%
+   config_restricted                 13     0.8%
+   platform_filtered                 22     1.4%
+   no_negative_authored               2     0.1%
+   never_authored                   118     7.6%
+   TOTAL                           1544
+
+HEADLINE: selected rules with at least one .fail.sh : 1389
+HEADLINE: selected rules with NO negative evidence  : 155  (10.0%)
+
+per-profile: rules selected with no negative evidence
+   profile                  selected   no_neg      pct
+   anssi_bp28_enhanced           310        7     2.3%
+   anssi_bp28_high               388        8     2.1%
+   anssi_bp28_intermediary       227        6     2.6%
+   anssi_bp28_minimal             40        2     5.0%
+   bsi                           192       17     8.9%
+   ccn_advanced                  153        2     1.3%
+   ccn_basic                     101        1     1.0%
+   ccn_intermediate              140        1     0.7%
+   cis                           401        8     2.0%
+   cis_server_l1                 295        6     2.0%
+   cis_workstation_l1            288        4     1.4%
+   cis_workstation_l2            395        7     1.8%
+   cui                           396        8     2.0%
+   cui_enhanced                  399        8     2.0%
+   default                       585      102    17.4%
+   e8                             94        1     1.1%
+   hipaa                         132        5     3.8%
+   iec_62443_sl1                 375       14     3.7%
+   iec_62443_sl2                 405       15     3.7%
+   ism_o                         146        4     2.7%
+   ospp                          141       11     7.8%
+   pci-dss                       252        5     2.0%
+   stig                          481       23     4.8%
+   stig_gui                      477       23     4.8%
+
+cross-tab: status x in_cis
+   status                           in_cis  not_cis
+   tested_with_negative                393      996
+   positive_only                         3        7
+   notapplicable_only                    0        0
+   scenarios_disabled_by_config          2        3
+   scenarios_all_filtered                1       21
+   no_scenarios_anywhere                 2      116
+   anomaly_unexplained                   0        0
+
+rules whose negative evidence was removed by configuration (13):
+   mount_option_boot_noauto                           tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   mount_option_var_nodev                             tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   mount_option_var_noexec                            tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   mount_option_var_nosuid                            tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   package_audit-libs_installed                       tmpl=3 rendered_pass=1 allow=[] deny=[package-installed-removed.fail.sh;package-removed.fail.sh]
+   package_crypto-policies_installed                  tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_openscap-scanner_installed                 tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_openssh-clients_installed                  tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_openssh-server_installed                   tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_policycoreutils_installed                  tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_talk-server_removed                        tmpl=3 rendered_pass=2 allow=[] deny=[package-installed.fail.sh]
+   sebool_secure_mode_policyload                      tmpl=2 rendered_pass=0 allow=[none] deny=[]
+   service_bluetooth_disabled                         tmpl=2 rendered_pass=1 allow=[] deny=[service_enabled.fail.sh]
+
+wrote coverage-rhel9-2026-12-01.csv  (1545 lines = 1 header + 1544 rows)
+
