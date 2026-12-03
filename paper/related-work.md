@@ -1,0 +1,78 @@
+# Related work — notes
+
+Read 3 December 2026.
+
+## Papers read
+
+### Eom et al., "An Empirical Study and Benchmark of Kubernetes Misconfiguration Scanners", ISSTA 2026
+
+**What they measured.** Detection targets across ten Kubernetes scanners. Built a
+benchmark of 4,109 manifests and 144 shell scripts covering 281 unique
+misconfigurations. Measured scanner recall (static and dynamic) and
+coverage/consistency gaps.
+
+**Unit of analysis.** The scanner.
+
+**Overlap with this work.** Partly. Both concern whether checks detect violations.
+They construct external ground truth and test tools against it; this work reads the
+project's own build artifacts to measure whether validating evidence exists and
+whether a consumer can see it. Different domain (Kubernetes manifests, not OS-level
+SCAP content). Their method does not scale to this question: 281 misconfigurations
+required 4,109 hand-built manifests, against 1,076-1,544 controls per product across
+three products here.
+
+### Krieger et al., "A Comparison of Kubernetes Compliance Standards and Configuration Scanners", arXiv 2026
+
+**What they measured.** Compared eight Kubernetes hardening guidelines, distilling 79
+benchmark recommendations. Evaluated ten static scanners on detection coverage,
+precision/recall/F1, and severity/risk score consistency. 241 manifests, each with one
+injected violation.
+
+**Unit of analysis.** The scanner, plus cross-guideline consistency.
+
+**Overlap with this work.** Partly, for the same reason as Eom et al. The
+guideline-consistency contribution is separate and does not touch this work.
+
+### Stockle et al., "Automated Implementation of Windows-related Security-Configuration Guides", ASE 2020
+
+**What they measured.** Automated rule extraction and implementation rates (83% without
+manual effort, 96% with minimal manual effort) using NLP and ADMX/L templates, plus
+implementation accuracy of at least 97% across 12 guides and 2,014 rules.
+
+**Unit of analysis.** The rule, for implementation (remediation).
+
+**Overlap with this work.** No. It measures implementation, not checking, and says so
+explicitly: "the checking functionality is not in the focus of this paper, since SCAP
+already covers it." That sentence is evidence that the field treats check correctness
+as settled, which is the assumption this work examines.
+
+## Positioning
+
+Prior work evaluates whether configuration scanners detect misconfigurations, by
+constructing ground truth and testing tools against it. Eom et al. build 4,109
+manifests covering 281 misconfigurations; Krieger et al. build 241 for 79
+recommendations. Both measure scanner accuracy, and both operate on Kubernetes
+manifests. Neither measures whether the compliance content a scanner consumes carries
+evidence that its own checks detect violations. Work on automating
+security-configuration guides treats this as settled: Stockle et al. state that "the
+checking functionality is not in the focus of this paper, since SCAP already covers
+it." This work measures the question that assumption leaves open, at a scale
+hand-built ground truth cannot reach, by reading the artifacts the build already
+produces.
+
+## Still to do
+
+- Chase forward citations of Eom et al. on Google Scholar; anything newer that measures
+  test coverage of compliance content is the paper most needed.
+- Tier 2 reading for vocabulary: Rahman et al. on security smells in IaC; the Ansible
+  and Chef replication study; GLITCH (ASE 2022); the IaC security-smell taxonomy.
+- Tier 3 to cite without full review: NIST SP 800-126r2 (SCAP 1.2), NISTIR 7275r4
+  (XCCDF 1.2).
+
+## Venue notes
+
+- ISSTA 2027: abstract 8 January 2027, paper 11 January 2027; September 2027, Singapore.
+  CCF-A. Where Eom et al. published. Collides with the I-140 refiling.
+- ICSE 2027 SEIP: deadline was 23 October 2026, closed.
+- Empirical Software Engineering (Springer): rolling submission, no deadline. Current
+  preferred target.
