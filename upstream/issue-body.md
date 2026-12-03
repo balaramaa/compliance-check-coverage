@@ -57,3 +57,5 @@ I have a script that produces the latter from build artifacts: https://github.co
 Happy to open a PR if that would be welcome.
 
 Filed as ComplianceAsCode/content#15437 on 2026-12-02.
+
+Follow-on: PR ComplianceAsCode/content#15441, filed 2026-12-03 — renames two test scenarios for ensure_rtc_utc_configuration that _is_test_file() never recognised. Found via the ubuntu2404 measurement, which produced the only anomaly_unexplained row across four products.
