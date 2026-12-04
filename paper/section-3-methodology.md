@@ -254,9 +254,9 @@ produced the single `anomaly_unexplained` row observed across all four products.
 Investigation showed the rule's two scenarios were named with an underscore
 rather than the dot the convention requires, so `_is_test_file()` did not
 recognise them and they had never executed on any product. The defect was
-confirmed by building `sle15`, where the rule is selected, before and after
-renaming the files, and was reported upstream and accepted
-(ComplianceAsCode/content PR #15441). That a residual category constructed to
+confirmed by building `sle15`, where the rule is selected through
+`products/sle15/controls/stig_sle15.yml`, before and after renaming the files,
+and was reported upstream and accepted (ComplianceAsCode/content PR #15441). That a residual category constructed to
 hold unexplained cases in fact held a real and previously unreported defect is
 evidence that the classification is discriminating rather than merely
 exhaustive.
@@ -287,11 +287,42 @@ directory and two fewer stray files. The scenarios that begin executing as a
 result do so on `sle12` and `sle15`, where the rule is selected and the platform
 line admits it.
 
-A single defect thus produced two distinct faults: two scenarios that had never
+Measuring `sle15` across the same two revisions shows the other half. There the
+rule is selected and the platform line admits the product, so the fix does not
+withhold the scenarios but causes them to execute for the first time:
+
+| | `63db46f8` | `d8ea2dafc` |
+| --- | --- | --- |
+| rules selected | 930 | 930 |
+| `n_pass` | 2,596 | 2,597 |
+| `n_fail` | 3,056 | 3,057 |
+| `n_other_files` | 182 | 180 |
+| `tested_with_negative` | 813 | 814 |
+| `anomaly_unexplained` | 1 | 0 |
+| cause `never_authored` | 60 | 59 |
+
+A single defect thus produced two distinct faults: two scenarios that never
 executed on the products they were written for, and two files delivered to a
-product that should never have received them. That 647 of 648 rows are identical
-across the two measurements is itself evidence that the instrument isolates the
-change rather than responding to incidental build variation.
+product whose platform line excluded it. That 647 of 648 rows on `ubuntu2404`,
+and 929 of 930 on `sle15`, are identical across the two revisions is itself
+evidence that the instrument isolates the change rather than responding to
+incidental build variation.
+
+The mechanism by which the defect became visible is worth stating, because it
+is a property of the classification rather than of the residual category. Before
+the fix, the rule was assigned status `anomaly_unexplained` and cause
+`never_authored`. These are produced by independent procedures (Sections III-G
+and III-H) and they contradicted each other. The cause was correct: under the
+project's own definition of a scenario file, none existed, because
+`_is_test_file()` did not recognise either name. The status was also correct: the
+build had nevertheless produced an output directory for the rule. No consistent
+state of the repository satisfies both. The contradiction is therefore not a gap
+in the taxonomy but a signature — it can arise only where a file is a test
+scenario in intent and not in form, which is precisely the defect.
+
+A classification that merely terminated in a catch-all would have recorded the
+rule as unexplained and said nothing further. That two independently computed
+labels disagreed is what localised the fault to the filename.
 
 ## K. Threats to validity
 
