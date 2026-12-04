@@ -1,0 +1,80 @@
+========================================================================
+test-scenario coverage measurement
+========================================================================
+date          : 2026-12-04
+content root  : /root/content
+content SHA   : d8ea2dafcfd02961e0d509608974ed0602eaf3e4
+product       : ubuntu2404
+build command : ./build_product ubuntu2404 --render-test-scenarios
+
+profiles found: 6
+   cis_level1_server                          408 rule selections
+   cis_level1_workstation                     399 rule selections
+   cis_level2_server                          510 rule selections
+   cis_level2_workstation                     507 rule selections
+   default                                    637 rule selections
+   stig                                       240 rule selections
+
+DENOMINATOR: rules selected by at least one profile: 648
+rendered test directories  : 626
+excluded from that count   : .test_done (not a directory), shared (shared helpers, not a rule)
+tested but selected by none: 0
+
+templates: 65 total, 44 ship scenarios, 21 do not
+
+scenario totals across all 648 selected rules:
+   n_pass              1896
+   n_fail              2168
+   n_notapplicable        0
+   n_other_files         88
+
+status histogram:
+   tested_with_negative             616    95.1%
+   positive_only                      7     1.1%
+   notapplicable_only                 0     0.0%
+   scenarios_disabled_by_config       2     0.3%
+   scenarios_all_filtered             6     0.9%
+   no_scenarios_anywhere             17     2.6%
+   anomaly_unexplained                0     0.0%
+   TOTAL                            648
+
+cause histogram (why negative evidence is absent):
+   has_negative_evidence            616    95.1%
+   config_restricted                  6     0.9%
+   platform_filtered                  7     1.1%
+   no_negative_authored               2     0.3%
+   never_authored                    17     2.6%
+   TOTAL                            648
+
+HEADLINE: selected rules with at least one .fail.sh : 616
+HEADLINE: selected rules with NO negative evidence  : 32  (4.9%)
+
+per-profile: rules selected with no negative evidence
+   profile                  selected   no_neg      pct
+   cis_level1_server             408       17     4.2%
+   cis_level1_workstation        399       15     3.8%
+   cis_level2_server             510       18     3.5%
+   cis_level2_workstation        507       17     3.4%
+   default                       637       32     5.0%
+   stig                          240       14     5.8%
+
+cross-tab: status x in_cis
+   status                           in_cis  not_cis
+   tested_with_negative                492      124
+   positive_only                         5        2
+   notapplicable_only                    0        0
+   scenarios_disabled_by_config          2        0
+   scenarios_all_filtered                3        3
+   no_scenarios_anywhere                 8        9
+   anomaly_unexplained                   0        0
+
+rules whose negative evidence was removed by configuration (6):
+   mount_option_var_nodev                             tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   mount_option_var_nosuid                            tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   package_openssh-server_installed                   tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_pam_pwquality_installed                    tmpl=3 rendered_pass=1 allow=[package-installed.pass.sh] deny=[]
+   package_sudo_installed                             tmpl=3 rendered_pass=1 allow=[package-installed.pass.sh] deny=[]
+   service_bluetooth_disabled                         tmpl=2 rendered_pass=1 allow=[] deny=[service_enabled.fail.sh]
+
+wrote coverage-ubuntu2404-2026-12-04.csv  (649 lines = 1 header + 648 rows)
+
