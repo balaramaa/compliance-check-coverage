@@ -11,7 +11,10 @@ reported here is traceable to that revision.
 
 Four products were measured: `fedora`, `rhel9`, `rhel10` (built 2026-12-01)
 and `ubuntu2404` (built 2026-12-03). All four were built from the same
-checkout.
+checkout. `ubuntu2404` was measured a second time on 2026-12-04 at
+`d8ea2dafcfd02961e0d509608974ed0602eaf3e4`, after a defect the first
+measurement exposed had been fixed upstream; that re-measurement is reported in
+Section III-J.
 
 ## B. Why measurement reads build artifacts rather than source
 
@@ -257,6 +260,38 @@ renaming the files, and was reported upstream and accepted
 hold unexplained cases in fact held a real and previously unreported defect is
 evidence that the classification is discriminating rather than merely
 exhaustive.
+
+Re-measuring `ubuntu2404` after the fix was merged closes the loop. Between
+`63db46f8` and `d8ea2dafc` exactly one rule changes classification and no other
+row moves:
+
+| | `63db46f8` | `d8ea2dafc` |
+| --- | --- | --- |
+| rules selected | 648 | 648 |
+| rendered test directories | 627 | 626 |
+| `n_other_files` | 90 | 88 |
+| `tested_with_negative` | 616 | 616 |
+| `scenarios_all_filtered` | 5 | 6 |
+| `anomaly_unexplained` | 1 | 0 |
+| cause `platform_filtered` | 6 | 7 |
+
+The direction of the change is worth stating precisely, because it is not an
+increase in coverage on this product. The rule declares
+`# platform = SUSE Linux Enterprise 12,SUSE Linux Enterprise 15`. Before the
+fix its two files were not recognised as scenarios, and `_process_local_tests`
+writes non-scenario files to the output tree *before* evaluating applicability,
+so both were delivered to `ubuntu2404` despite a platform line that excludes it.
+After the rename they are recognised as scenarios, the applicability check
+therefore applies, and they are correctly withheld — hence one fewer rendered
+directory and two fewer stray files. The scenarios that begin executing as a
+result do so on `sle12` and `sle15`, where the rule is selected and the platform
+line admits it.
+
+A single defect thus produced two distinct faults: two scenarios that had never
+executed on the products they were written for, and two files delivered to a
+product that should never have received them. That 647 of 648 rows are identical
+across the two measurements is itself evidence that the instrument isolates the
+change rather than responding to incidental build variation.
 
 ## K. Threats to validity
 
