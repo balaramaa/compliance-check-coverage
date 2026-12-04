@@ -1,0 +1,98 @@
+========================================================================
+test-scenario coverage measurement
+========================================================================
+date          : 2026-12-04
+content root  : /root/content
+content SHA   : 63db46f86de52486c7ca2cd430d478ce9c17e918
+product       : sle15
+build command : ./build_product sle15 --render-test-scenarios
+
+profiles found: 13
+   anssi_bp28_enhanced                        318 rule selections
+   anssi_bp28_high                            371 rule selections
+   anssi_bp28_intermediary                    219 rule selections
+   anssi_bp28_minimal                          37 rule selections
+   default                                    122 rule selections
+   general                                    484 rule selections
+   hipaa                                      172 rule selections
+   pci-dss-4                                  262 rule selections
+   pcs-hardening                              157 rule selections
+   pcs-hardening-chost                        130 rule selections
+   pcs-hardening-sap                          195 rule selections
+   standard                                   110 rule selections
+   stig                                       249 rule selections
+
+DENOMINATOR: rules selected by at least one profile: 930
+rendered test directories  : 834
+excluded from that count   : .test_done (not a directory), shared (shared helpers, not a rule)
+tested but selected by none: 0
+
+templates: 65 total, 44 ship scenarios, 21 do not
+
+scenario totals across all 930 selected rules:
+   n_pass              2596
+   n_fail              3056
+   n_notapplicable        4
+   n_other_files        182
+
+status histogram:
+   tested_with_negative             813    87.4%
+   positive_only                     14     1.5%
+   notapplicable_only                 0     0.0%
+   scenarios_disabled_by_config       3     0.3%
+   scenarios_all_filtered            40     4.3%
+   no_scenarios_anywhere             59     6.3%
+   anomaly_unexplained                1     0.1%
+   TOTAL                            930
+
+cause histogram (why negative evidence is absent):
+   has_negative_evidence            813    87.4%
+   config_restricted                 10     1.1%
+   platform_filtered                 44     4.7%
+   no_negative_authored               3     0.3%
+   never_authored                    60     6.5%
+   TOTAL                            930
+
+HEADLINE: selected rules with at least one .fail.sh : 813
+HEADLINE: selected rules with NO negative evidence  : 117  (12.6%)
+
+per-profile: rules selected with no negative evidence
+   profile                  selected   no_neg      pct
+   anssi_bp28_enhanced           318       26     8.2%
+   anssi_bp28_high               371       28     7.5%
+   anssi_bp28_intermediary       219       18     8.2%
+   anssi_bp28_minimal             37        9    24.3%
+   default                       122       30    24.6%
+   general                       484       36     7.4%
+   hipaa                         172       15     8.7%
+   pci-dss-4                     262       26     9.9%
+   pcs-hardening                 157       11     7.0%
+   pcs-hardening-chost           130       12     9.2%
+   pcs-hardening-sap             195       11     5.6%
+   standard                      110        8     7.3%
+   stig                          249       41    16.5%
+
+cross-tab: status x in_cis
+   status                           in_cis  not_cis
+   tested_with_negative                  0      813
+   positive_only                         0       14
+   notapplicable_only                    0        0
+   scenarios_disabled_by_config          0        3
+   scenarios_all_filtered                0       40
+   no_scenarios_anywhere                 0       59
+   anomaly_unexplained                   0        1
+
+rules whose negative evidence was removed by configuration (10):
+   mount_option_var_nodev                             tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   mount_option_var_noexec                            tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   mount_option_var_nosuid                            tmpl=5 rendered_pass=0 allow=[none] deny=[]
+   package_audit-libs_installed                       tmpl=3 rendered_pass=1 allow=[] deny=[package-installed-removed.fail.sh;package-removed.fail.sh]
+   package_crypto-policies_installed                  tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_libselinux_installed                       tmpl=3 rendered_pass=1 allow=[package-installed.pass.sh] deny=[]
+   package_openssh-server_installed                   tmpl=3 rendered_pass=1 allow=[] deny=[package-removed.fail.sh;package-installed-removed.fail.sh]
+   package_sudo_installed                             tmpl=3 rendered_pass=1 allow=[package-installed.pass.sh] deny=[]
+   package_talk-server_removed                        tmpl=3 rendered_pass=2 allow=[] deny=[package-installed.fail.sh]
+   service_bluetooth_disabled                         tmpl=2 rendered_pass=1 allow=[] deny=[service_enabled.fail.sh]
+
+wrote coverage-sle15-63db46f8.csv  (931 lines = 1 header + 930 rows)
+
