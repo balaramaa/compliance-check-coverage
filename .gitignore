@@ -5,3 +5,4 @@ build/
 *-results.xml
 *-report.html
 guide-*.html
+__pycache__/
