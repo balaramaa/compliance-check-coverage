@@ -141,6 +141,36 @@ check is expressed and evaluated. It does not establish that any particular
 check detects the condition it describes, and it provides no mechanism by which
 a consumer could tell.
 
+**Empirical study of the same project.** Ruohonen, Tuli and Morita present the
+closest prior work: an exploratory case study of ComplianceAsCode examining
+roughly 1,500 unique rules across 14 Linux releases from five vendors [arXiv
+2603.01520, 2026]. They ask which external standards the rules reference, how
+rule inventories differ by vendor, how similar the underlying code snippets are,
+and whether rules map to the essential requirements of the EU Cyber Resilience
+Act.
+
+Their notion of *coverage* is the breadth of a vendor's rule inventory — which
+controls a distribution's guides address. Ours is whether a rule the project
+ships has ever been exercised against the condition it detects. The two are
+orthogonal: a vendor with broad control coverage may have thin test coverage,
+and Section IV-D shows this varies within a single product by profile.
+
+One methodological point separates the studies and bears on why this measurement
+had not been made. Ruohonen et al. retrieve their data from the project's
+published archive. As Section II-C establishes, that archive cannot carry test
+information: scenario rendering is disabled by default, XCCDF has no element for
+test coverage, and the applicable scenario set for a product exists only after a
+build with `--render-test-scenarios`. A study of the published artifacts is
+therefore structurally unable to reach the question we ask, whatever its scope.
+
+**Reuse of the content as a test corpus.** A separate line of work consumes
+ComplianceAsCode rather than studying it. The Swiss National Supercomputing
+Centre generate roughly 1,200 portable compliance tests from the project's
+controls and rules files, executing them through the ReFrame framework against
+STIG, ANSSI BP-28-enhanced and an internal standard [ACM, 2026]. Their
+direction is the inverse of ours: they treat the content as a source of tests
+for systems, where we ask what tests the content carries for itself.
+
 **Infrastructure-as-code quality.** A broader literature examines defects and
 security smells in infrastructure-as-code artifacts [Rahman et al.; GLITCH].
 That work treats configuration code as the object of study and asks whether it

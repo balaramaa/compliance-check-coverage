@@ -76,3 +76,74 @@ produces.
 - ICSE 2027 SEIP: deadline was 23 October 2026, closed.
 - Empirical Software Engineering (Springer): rolling submission, no deadline. Current
   preferred target.
+
+---
+
+## Added 8 December 2026 — forward-citation chase
+
+### Ruohonen, Tuli & Morita, "Compliance as Code: A Study of Linux Distributions and Beyond", arXiv:2603.01520 [cs.SE], 2 March 2026
+
+University of Southern Denmark. **The closest prior work: same project.**
+
+**What they measured.** ~1,500 unique rules across 14 Linux releases from five
+vendors. Four RQs: rule coverage by vendor, rationale/code-snippet similarity,
+control coverage, and mapping to the EU Cyber Resilience Act's essential
+requirements (with only modest inter-author agreement on individual mappings).
+RHEL 10 accounts for ~66% of unique rules in their dataset; Debian and Ubuntu
+carry consistently fewer than Oracle, Red Hat and SUSE.
+
+**Unit of analysis.** The rule, for *inventory breadth*.
+
+**Their "coverage" is not ours.** Theirs is which controls a vendor's guides
+address. Ours is whether a shipped rule has been exercised against the condition
+it detects. Orthogonal — and Section IV-D shows test coverage varies by profile
+*within* a single product.
+
+**The decisive methodological point.** They retrieve data from the project's
+published online archive. That archive structurally cannot carry test coverage:
+scenario rendering is off by default, XCCDF has no element for it, and the
+applicable scenario set exists only after a build with
+`--render-test-scenarios`. A study of published artifacts cannot reach our
+question whatever its scope. This is worth stating in the paper because it
+explains why the measurement had not been made.
+
+**Status.** Zero citations as of 8 December 2026. Recent, uncited, same project,
+empirical SE group. **The obvious collaboration target.**
+
+### "Experimenting with Security Compliance Checking using ReFrame", ACM, doi:10.1145/3757348.3757351
+
+Swiss National Supercomputing Centre (CSCS). ~1,200 portable compliance tests
+generated from ComplianceAsCode's controls and rules YAML, executed through
+ReFrame against STIG DoD, ANSSI BP-28-enhanced and a CSCS internal standard, in
+privileged and non-privileged contexts.
+
+**Direction is the inverse of ours.** They consume the content as a source of
+tests for systems; we ask what tests the content carries for itself. Cite as
+reuse of the corpus.
+
+### Eom et al. — forward citations
+
+Confirmed bibliographic record: Haeun Eom, Bohyun Suk, Sungjae Hwang,
+*Proc. ACM Softw. Eng.* 3(ISSTA), Article ISSTA206, pp. 4720-4741,
+doi:10.1145/3832297, published 1 October 2026. Artifact:
+doi:10.5281/zenodo.21288745.
+
+**No forward citations found.** Published two months ago and uncited. Nothing
+newer measures test coverage of compliance content. The niche is open.
+
+### Useful primary source found
+
+`tests/README.md` in the project states the scenario naming convention
+explicitly: *"The format of the file name is
+`scenario_name.expected_scan_result.sh`"*. Cite this in Section III-J — it is
+the project's own documentation of the convention that the defective files
+violated.
+
+## Still to do
+
+- Tier 2 reading for vocabulary: Rahman et al. on security smells in IaC; the
+  Ansible and Chef replication study; GLITCH (ASE 2022).
+- Tier 3 to cite without full review: NIST SP 800-126r2 (SCAP 1.2), NISTIR
+  7275r4 (XCCDF 1.2).
+- Read Ruohonen et al. in full before submission; the arXiv HTML was rate-limited
+  on 8 December and only the abstract and summaries were available.
