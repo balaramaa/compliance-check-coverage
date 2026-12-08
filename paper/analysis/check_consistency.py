@@ -40,6 +40,30 @@ CHECKS = [
     ('10.0% rhel9',         abs(155 / 1544 * 100 - 10.0) < 0.05),
     ('7.5% rhel10',         abs(81 / 1076 * 100 - 7.5) < 0.05),
     ('4.9% ubuntu2404',     abs(32 / 648 * 100 - 4.9) < 0.05),
+    # RQ4: profile-breadth gradient (Table 8)
+    ('breadth strata sum to 4,373',
+     1548 + 496 + 397 + 255 + 669 + 1008 == 4373),
+    ('breadth strata uncovered sum to 418',
+     286 + 45 + 30 + 11 + 19 + 27 == 418),
+    ('18.5% singly selected',   abs(286 / 1548 * 100 - 18.5) < 0.05),
+    ('9.1% two profiles',       abs(45 / 496 * 100 - 9.1) < 0.05),
+    ('7.6% three profiles',     abs(30 / 397 * 100 - 7.6) < 0.05),
+    ('4.3% four profiles',      abs(11 / 255 * 100 - 4.3) < 0.05),
+    ('2.8% five profiles',      abs(19 / 669 * 100 - 2.8) < 0.05),
+    ('2.7% six or more',        abs(27 / 1008 * 100 - 2.7) < 0.05),
+    ('singly selected are 35% of population',
+     abs(1548 / 4373 * 100 - 35) < 0.5),
+    ('singly selected are 68% of gaps',
+     abs(286 / 418 * 100 - 68) < 0.5),
+    ('92% of fedora gaps singly selected',
+     abs(138 / 150 * 100 - 92) < 0.5),
+    ('74% of rhel9 gaps singly selected',
+     abs(115 / 155 * 100 - 74) < 0.5),
+    # RQ4: stratified CIS comparison at breadth >= 3
+    ('stratified CIS rate 2.6%',     abs(46 / 1750 * 100 - 2.6) < 0.05),
+    ('stratified non-CIS rate 7.1%', abs(41 / 579 * 100 - 7.1) < 0.05),
+    ('stratified ratio 2.7x',
+     abs((41 / 579) / (46 / 1750) - 2.7) < 0.05),
 ]
 print('arithmetic')
 for label, ok in CHECKS:

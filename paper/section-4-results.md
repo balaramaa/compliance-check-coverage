@@ -220,7 +220,13 @@ line, and the scenario is silently withheld. Section III-C established that no
 diagnostic is emitted when this occurs under a default build, so the condition
 is not observable without measurement of the kind reported here.
 
-## D. RQ4 — Coverage and profile membership
+## D. RQ4 — Coverage, profile breadth, and CIS membership
+
+We began this question expecting to compare CIS rules against the rest. That
+comparison turns out to be confounded, and the confound is more informative than
+the comparison. We report both.
+
+### The naive comparison
 
 Table 6 partitions each product's rules by whether any CIS profile selects them.
 
@@ -233,28 +239,77 @@ Table 6 partitions each product's rules by whether any CIS profile selects them.
 | `rhel10` | 440 | 2.5% | 636 | 11.0% | 4.4× |
 | `ubuntu2404` | 510 | 3.5% | 138 | 10.1% | 2.9× |
 
-The effect is large and holds in all four products. A rule selected by a CIS
-profile is between three and nine times less likely to lack negative evidence
-than a rule no CIS profile selects. CIS coverage ranges from 2.0% to 3.5%;
-non-CIS coverage ranges from 10.1% to 21.1%.
+Read on its own this says a CIS rule is three to nine times less likely to lack
+negative evidence. It should not be read on its own.
 
-The direction is unsurprising and the magnitude is not. CIS Benchmarks are
-externally published, independently audited and widely adopted, and it is
-reasonable that content serving them receives the most attention. What the
-measurement adds is that the differential is not marginal: outside the CIS
-profiles, roughly one rule in five on `fedora` and one in eight on `rhel9` ships
-without negative evidence.
+### The confound
 
-The `ubuntu2404` figures should be read with its composition in mind: 510 of its
-648 selected rules are CIS rules, so the non-CIS population is small and its
-percentage correspondingly less stable. The ratio is lowest there for that
-reason rather than because the effect is weaker.
+CIS profiles are numerous and heavily overlapping — `rhel10` alone ships `cis`,
+`cis_server_l1`, `cis_workstation_l1` and `cis_workstation_l2`. A rule any of
+them selects is therefore rarely selected by only one profile, while a rule none
+of them selects usually is. Table 7 shows how little the two populations
+overlap.
 
-This result bears on how a coverage figure should be interpreted downstream. An
-organisation scanning against a CIS profile draws on the best-tested part of the
-corpus. An organisation scanning against STIG, ANSSI or a bespoke profile draws
-on a population with materially weaker negative-test coverage, and nothing in
-the published datastream distinguishes the two.
+**Table 7. Profile breadth by CIS membership.**
+
+| Product | CIS median profiles | Non-CIS median | Non-CIS selected by exactly one |
+| --- | ---: | ---: | --- |
+| `fedora` | 5 | 1 | 622 of 664 |
+| `rhel9` | 12 | 1 | 692 of 1,143 |
+| `rhel10` | 9 | 2 | 221 of 636 |
+| `ubuntu2404` | 5 | 2 | 12 of 138 |
+
+On `fedora`, 94% of non-CIS rules are selected by a single profile, against a
+CIS median of five. The two groups scarcely occupy the same range, so Table 6
+does not isolate CIS membership from profile breadth.
+
+### Profile breadth predicts coverage on its own
+
+Pooling all 4,373 product-rule pairs and partitioning by the number of profiles
+selecting the rule yields a monotonic gradient with no reversals.
+
+**Table 8. Coverage by profile breadth, pooled over the four products.**
+
+| Profiles selecting the rule | Rules | Without negative evidence | Without (%) |
+| ---: | ---: | ---: | ---: |
+| 1 | 1,548 | 286 | 18.5% |
+| 2 | 496 | 45 | 9.1% |
+| 3 | 397 | 30 | 7.6% |
+| 4 | 255 | 11 | 4.3% |
+| 5 | 669 | 19 | 2.8% |
+| 6 or more | 1,008 | 27 | 2.7% |
+
+A singly-selected rule is roughly seven times more likely to lack negative
+evidence than one selected by five or more. The effect is concentrated at the
+left edge: rules selected by exactly one profile are 35% of the population and
+68% of the gaps. Per product, singly-selected rules account for 92% of
+uncovered rules on `fedora` (138 of 150) and 74% on `rhel9` (115 of 155). They
+account for only 6% on `ubuntu2404`, which ships just twelve such rules.
+
+### What survives stratification
+
+Restricting to rules selected by three or more profiles — the range in which
+both groups are populated — leaves 1,750 CIS and 579 non-CIS pairs. There CIS
+rules lack negative evidence at 2.6% against 7.1% for non-CIS: a ratio of 2.7×,
+rather than the 3–9× of Table 6.
+
+So CIS membership carries an association that survives controlling for breadth,
+but at under half the apparent magnitude. The larger part of Table 6 is profile
+breadth wearing a CIS label.
+
+We cannot separate the two cleanly with this design. The populations overlap
+only in part, the stratified cells are uneven, and a rule's CIS membership and
+the number of profiles selecting it are properties of the same editorial
+decisions. A design that could separate them would need corpora where the two
+vary independently, which this one does not provide.
+
+The result that stands is the gradient. Negative test evidence tracks how widely
+a rule is selected, strongly and monotonically, and the rules most likely to
+ship untested are those a single profile selects. For a downstream consumer the
+consequence is the same in either account: an organisation scanning against a
+narrow or bespoke profile draws on a materially less validated population than
+one scanning against a widely shared profile, and nothing in the published
+datastream distinguishes the two.
 
 ## E. Summary of findings
 
@@ -272,5 +327,10 @@ the published datastream distinguishes the two.
    entirely platform filtering and concentrates in PAM and audit-dispatch rules.
 5. Coverage gaps concentrate by subsystem: 43 of the 193 uncovered-everywhere
    rules belong to the audit configuration family.
-6. Rules selected by CIS profiles are three to nine times better covered than
-   rules outside them, in every product measured.
+6. Negative test evidence tracks profile breadth monotonically: 18.5% of
+   singly-selected rules lack it, against 2.7% of rules selected by six or more
+   profiles. Singly-selected rules are 35% of the population and 68% of the
+   gaps.
+7. CIS membership is confounded with profile breadth — non-CIS rules are
+   predominantly singly-selected — and the raw 3–9× CIS advantage falls to 2.7×
+   once breadth is held at three profiles or more.

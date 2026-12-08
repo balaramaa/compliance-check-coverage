@@ -68,15 +68,17 @@ evidence?
 **RQ3.** Is the same rule covered consistently across the products that ship
 it?
 
-**RQ4.** Does coverage vary with a rule's membership of a widely audited
-profile?
+**RQ4.** Does coverage vary with how widely a rule is selected, or with its
+membership of a widely audited profile?
 
 RQ1 establishes the magnitude. RQ2 distinguishes rules for which no scenario
 was ever written from rules whose scenarios exist and do not reach the product,
 which differ in what it would cost to address them. RQ3 isolates the cases where
 a scenario demonstrably runs somewhere and does not run on a product that ships
-the same rule. RQ4 asks whether the gaps fall evenly, and is the question whose
-answer we did not anticipate.
+the same rule. RQ4 asks whether the gaps fall evenly across the corpus. We
+posed it expecting to contrast CIS content against the rest; the two candidate
+explanations turned out to be confounded, and separating what could be
+separated is the part of this work we did not anticipate.
 
 ## Findings
 
@@ -104,14 +106,20 @@ rules, and consistent with platform declarations that were correct when written
 and not revisited as products were added. The build emits no diagnostic when
 this occurs.
 
-The strongest regularity is that coverage tracks external scrutiny. A rule
-selected by a CIS profile is between three and nine times less likely to lack
-negative evidence than a rule no CIS profile selects, and the effect holds in
-every product measured: 2.0–3.5% uncovered inside CIS profiles against
-10.1–21.1% outside. An organisation scanning against CIS draws on the
-best-tested part of the corpus. An organisation scanning against STIG, ANSSI or
-a bespoke profile draws on a materially weaker one, and nothing distinguishes
-the two in anything it receives.
+The strongest regularity is that coverage tracks how widely a rule is selected.
+Pooled across products, 18.5% of rules selected by a single profile lack
+negative evidence, falling monotonically to 2.7% for rules selected by six or
+more. Singly-selected rules are 35% of the population and 68% of the gaps.
+
+A raw comparison of CIS against non-CIS rules appears to show a three- to
+ninefold advantage, but the two groups are confounded: CIS profiles are
+numerous and overlapping, so a CIS rule is rarely singly selected while a
+non-CIS rule usually is — on `fedora`, 622 of 664 non-CIS rules are selected by
+one profile alone. Holding breadth at three profiles or more, the CIS advantage
+falls to 2.7×. Something survives, and this design cannot say what. An
+organisation scanning against a narrow or bespoke profile nonetheless draws on
+a materially less validated population than one scanning against a widely
+shared profile, and nothing distinguishes the two in anything it receives.
 
 We emphasise what these figures do not say. ComplianceAsCode is the reference
 implementation in its domain, and roughly ninety per cent of shipped rules do

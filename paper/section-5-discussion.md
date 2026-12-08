@@ -91,30 +91,47 @@ security smell is at least visible to a linter. Nothing in this project's build,
 output or documentation would have reported the defect in question. It was found
 only because something was built to look for it.
 
-## D. Why coverage tracks scrutiny
+## D. Why coverage tracks profile breadth
 
-The CIS differential holds in all four products and is large. We offer an
-interpretation, while noting it is an interpretation rather than a measurement.
+The gradient in Table 8 is monotonic across six levels and holds pooled across
+products. We offer an interpretation, while noting it is an interpretation
+rather than a measurement.
 
-CIS Benchmarks are externally published, independently audited, and the basis on
-which many organisations are assessed. A defect in CIS content is likely to be
-found by someone outside the project and reported. Profiles without that
-external audience lack the same feedback path: a check that silently fails to
-detect a violation produces a passing scan, a satisfied auditor and no
-complaint. The signal that would prompt a test to be written never arrives.
+A rule selected by many profiles is reached by many consumers, exercised in many
+configurations, and implicated in many reports. A defect in it is more likely to
+be noticed by somebody, and a contributor adding a scenario for it serves more
+of the corpus for the same effort. A rule selected by one profile has none of
+that. If its check silently fails to detect a violation, the result is a passing
+scan, a satisfied auditor and no complaint. The signal that would prompt a
+scenario to be written never arrives.
 
-If this account is right, the mechanism is general rather than specific to this
-project, and the prediction is that validation effort in any compliance content
-will concentrate where external scrutiny concentrates. That is testable on other
-corpora, and we think it is the most portable finding here.
+This account predicts what we observe without requiring CIS membership to do any
+work: validation effort concentrates where the content is reached. CIS
+membership is then a visible marker of breadth rather than a cause in itself,
+which is consistent with the stratified comparison in Section IV-D, where the
+CIS association shrinks but does not vanish.
+
+What remains unexplained is that residual. Three candidate mechanisms would
+produce it, and this design cannot separate them: CIS Benchmarks are externally
+published and independently audited, so defects in content serving them have a
+reporting path that other profiles lack; CIS rules may be older, having had
+longer to accumulate scenarios; or CIS controls may simply be easier to test,
+being weighted towards package presence and service state rather than
+configuration semantics. Distinguishing these requires rule age and a
+difficulty measure, neither of which we have.
+
+If the breadth account is right, the mechanism is general rather than specific
+to this project, and the prediction is that validation effort in any compliance
+corpus will concentrate in its most widely shared content. That is testable
+elsewhere, and we think it is the most portable finding here.
 
 It also suggests the asymmetry persists rather than correcting itself. Attention
-follows use: the profiles most scanned against attract the most external
-scrutiny, and those scanned least attract least. Consumers cannot break that
-cycle by preferring better-validated content, because, as Section V-A notes,
-profile choice follows regulatory obligation rather than evidence quality. An
-organisation assessed against STIG is assessed against STIG. If the differential
-is to close, it closes from the project's side.
+follows reach: the content selected most widely attracts the most scrutiny, and
+the content selected least attracts least. Consumers cannot break that cycle by
+preferring better-validated content, because, as Section V-A notes, profile
+choice follows regulatory obligation rather than evidence quality. An
+organisation assessed against a narrow national or sectoral profile is assessed
+against it. If the gradient is to flatten, it flattens from the project's side.
 
 ## E. An open problem: checks whose violation breaks the harness
 
@@ -206,9 +223,12 @@ rules have no scenario authored anywhere; the remainder have scenarios that
 exist and do not reach the product, through platform filtering or explicit
 per-rule configuration. Of 1,829 distinct rules, 193 are covered on no product
 that selects them and 38 on some products but not others. Gaps concentrate by
-subsystem, with 43 of the 193 in the audit configuration family. Rules selected
-by a CIS profile are three to nine times better covered than rules outside one,
-in every product measured.
+subsystem, with 43 of the 193 in the audit configuration family, and by profile
+breadth: 18.5% of singly-selected rules lack negative evidence against 2.7% of
+those selected by six profiles or more, a gradient monotonic across six levels.
+A raw comparison of CIS against non-CIS rules appears to show a three- to
+ninefold advantage; the two are confounded, and holding breadth constant leaves
+2.7×.
 
 The instrument's residual category, built to hold cases the classification could
 not account for, held exactly one rule across four products. Its two scenarios

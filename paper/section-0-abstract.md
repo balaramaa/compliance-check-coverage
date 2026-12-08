@@ -34,8 +34,11 @@ harness depends on, including the scanner itself. Across products, 193 of 1,829
 distinct rules are covered nowhere and 38 are covered on some products but not
 others, the latter almost entirely platform filtering. Gaps concentrate by
 subsystem: 43 of the 193 belong to the audit configuration family. The strongest
-regularity is that a rule selected by a CIS profile is three to nine times less
-likely to lack negative evidence than one outside, in every product measured.
+regularity is that coverage tracks how widely a rule is selected: 18.5% of
+singly-selected rules lack negative evidence, falling monotonically to 2.7% for
+rules selected by six or more profiles. A raw CIS-versus-rest comparison
+appears to show a three- to ninefold advantage, but the two are confounded, and
+holding breadth constant reduces it to 2.7×.
 
 **Conclusion.** Roughly one rule in ten ships without evidence distinguishing a
 check that works from one that has never been contradicted, the gap is
