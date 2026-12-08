@@ -37,9 +37,9 @@ checks behind it have ever been run against the conditions they exist to detect.
 The research literature has largely treated the question as closed. Work on
 automating security-configuration guides states the assumption directly:
 Stockle et al. write that "the checking functionality is not in the focus of
-this paper, since SCAP already covers it" [ref]. Studies of configuration
-scanners — Eom et al. on Kubernetes misconfiguration detection [ref], Krieger
-et al. on scanner comparison [ref] — construct external ground truth and measure
+this paper, since SCAP already covers it" [ASE 2020]. Studies of configuration
+scanners — Eom et al. on Kubernetes misconfiguration detection [ISSTA 2026], Krieger
+et al. on scanner comparison [arXiv 2026] — construct external ground truth and measure
 scanner recall against it. That approach answers a different question and does
 not scale to this one: 281 misconfigurations required 4,109 hand-built
 manifests, against 1,076 to 1,544 rules per product in the corpus studied here.

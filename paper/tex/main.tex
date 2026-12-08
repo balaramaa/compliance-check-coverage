@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---- packages ----
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\usepackage{url}
+
+% ---- pandoc compatibility ----
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+
+% ---- numbering: I, II, III ... and III-A, III-B ... ----
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection-\Alph{subsection}}
+\captionsetup{font=small,labelfont=bf}
+
+% ---- verbatim / code ----
+\lstset{basicstyle=\small\ttfamily,breaklines=true,frame=none,
+        columns=flexible,showstringspaces=false,xleftmargin=1em}
+
+\setlength{\parskip}{0.35\baselineskip}
+\setlength{\parindent}{0pt}
+
+\title{\bfseries Negative Test Evidence in Compliance Content:\\
+A Measurement of ComplianceAsCode}
+
+\author{Balaramakrishna Alti\\[2pt]
+\small\texttt{balaramaa@gmail.com}}
+
+\date{\small Draft of \today}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+\noindent\textbf{Context.}
+Organisations demonstrate regulatory compliance by scanning systems against
+published security content and filing the resulting per-rule verdicts. Those
+verdicts carry audit authority. Whether the checks behind them detect the
+conditions they describe is assumed rather than displayed: the content a
+consumer installs carries no record of which checks have been validated, and
+prior work has treated check correctness as settled by standardisation.
+
+\noindent\textbf{Objective.}
+We measure test-scenario coverage of compliance content. For every rule a
+product ships, we ask whether the project's own test suite contains a scenario
+that places a system into the non-compliant state and asserts that the check
+reports it. Positive scenarios cannot establish this: a check that
+unconditionally returns \texttt{pass} satisfies every positive scenario ever
+written for it.
+
+\noindent\textbf{Method.}
+We define the denominator as the union of rules selected by a product's shipped
+profiles, verified against an independent count of the product's own XCCDF
+benchmark, and treat a rule as covered if at least one \texttt{.fail.sh}
+scenario is rendered for it. Measurement reads build artifacts rather than
+source, because scenarios reach a product through template instantiation and
+platform filtering that the source tree does not express. Where coverage is
+absent the instrument attributes it to one of four causes. We measured four
+products of ComplianceAsCode/content --- the upstream of Red~Hat's
+\texttt{scap-security-guide} --- at a single revision.
+
+\noindent\textbf{Results.}
+Of 4{,}373 profile-selected product--rule pairs, 418 (9.6\%) ship without
+negative test evidence, ranging from 4.9\% to 13.6\% by product. Seven in ten
+have no scenario authored anywhere; the remainder have scenarios that exist and
+do not reach the product. Thirty-nine arise from explicit per-rule
+configuration, and in 23 of those the configuration names the \texttt{.fail.sh}
+files by filename --- these being the scenarios that would remove packages the
+test harness depends on, including the scanner itself. Across products, 193 of
+1{,}829 distinct rules are covered nowhere and 38 are covered on some products
+but not others, the latter almost entirely platform filtering. Gaps concentrate
+by subsystem: 43 of the 193 belong to the audit configuration family. The
+strongest regularity is that a rule selected by a CIS profile is three to nine
+times less likely to lack negative evidence than one outside, in every product
+measured.
+
+\noindent\textbf{Conclusion.}
+Roughly one rule in ten ships without evidence distinguishing a check that works
+from one that has never been contradicted, the gap is structured rather than
+random, and no artifact a consumer receives makes any of it visible. The last of
+these is nearly free to fix. The instrument's residual category, constructed to
+hold cases the classification could not account for, held exactly one rule
+across four products: its two scenarios had been named with an underscore where
+the convention requires a full stop, so the build had never recognised them as
+tests and they had not executed in the five and a half years since they were
+written. The correction was reported and merged upstream.
+\end{abstract}
+
+\noindent\textbf{Keywords:} security compliance \textperiodcentered{} SCAP
+\textperiodcentered{} test coverage \textperiodcentered{} configuration
+hardening \textperiodcentered{} empirical software engineering
+\textperiodcentered{} CIS Benchmarks
+
+\vspace{1em}
+% =====================================================================
+
+\input{body}
+
+% =====================================================================
+\bibliographystyle{plainnat}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+
+\bibitem[Eom et al.(2026)]{eom2026}
+Haeun Eom, Bohyun Suk, and Sungjae Hwang.
+\newblock An Empirical Study and Benchmark of Kubernetes Misconfiguration
+Scanners.
+\newblock \emph{Proceedings of the ACM on Software Engineering}, 3(ISSTA),
+Article ISSTA206, pp.\ 4720--4741, 2026.
+\newblock \url{https://doi.org/10.1145/3832297}
+
+\bibitem[Holanda Rusu et al.(2025)]{holandarusu2025}
+Victor Holanda Rusu, Matteo Basso, Chris Gamboni, Fabio Zambrino, and Massimo
+Benini.
+\newblock Experimenting with Security Compliance Checking using ReFrame.
+\newblock \emph{Cray User Group (CUG 2025)}, pp.\ 19--26, 2025.
+\newblock \url{https://doi.org/10.1145/3757348.3757351}
+
+\bibitem[Krieger et al.(2026)]{krieger2026}
+Michael Krieger, Markus Gierlinger, Farooq Shaikh, and Mario Kahlhofer.
+\newblock A Comparison of Kubernetes Compliance Standards and Configuration
+Scanners.
+\newblock arXiv:2606.24438, 2026.
+
+\bibitem[NIST(2011)]{nistir7275r4}
+David Waltermire, Charles Schmidt, Karen Scarfone, and Neal Ziring.
+\newblock Specification for the Extensible Configuration Checklist Description
+Format (XCCDF) Version 1.2.
+\newblock NIST Interagency Report 7275 Revision 4, National Institute of
+Standards and Technology, 2011.
+
+\bibitem[NIST(2018)]{nistsp800126r3}
+David Waltermire, Stephen Quinn, Harold Booth, Karen Scarfone, and Dragos
+Prisaca.
+\newblock The Technical Specification for the Security Content Automation
+Protocol (SCAP): SCAP Version 1.3.
+\newblock NIST Special Publication 800-126 Revision 3, National Institute of
+Standards and Technology, 2018.
+\newblock \url{https://doi.org/10.6028/NIST.SP.800-126r3}
+
+\bibitem[Rahman et al.(2019)]{rahman2019}
+Akond Rahman, Chris Parnin, and Laurie Williams.
+\newblock The Seven Sins: Security Smells in Infrastructure as Code Scripts.
+\newblock \emph{Proceedings of the 41st International Conference on Software
+Engineering (ICSE)}, pp.\ 164--175, IEEE/ACM, 2019.
+\newblock \url{https://doi.org/10.1109/ICSE.2019.00033}
+
+\bibitem[Rahman et al.(2020)]{rahman2020}
+Akond Rahman, Md Rayhanur Rahman, Chris Parnin, and Laurie Williams.
+\newblock Security Smells in Ansible and Chef Scripts: A Replication Study.
+\newblock \emph{ACM Transactions on Software Engineering and Methodology},
+2020. arXiv:1907.07159.
+
+\bibitem[Ruohonen et al.(2026)]{ruohonen2026}
+Jukka Ruohonen, Esmot Ara Tuli, and Hiraku Morita.
+\newblock Compliance as Code: A Study of Linux Distributions and Beyond.
+\newblock arXiv:2603.01520 [cs.SE], 2026.
+
+\bibitem[Saavedra and Ferreira(2022)]{saavedra2022}
+Nuno Saavedra and Jo\~{a}o F. Ferreira.
+\newblock GLITCH: Automated Polyglot Security Smell Detection in Infrastructure
+as Code.
+\newblock \emph{37th IEEE/ACM International Conference on Automated Software
+Engineering (ASE)}, 2022.
+\newblock \url{https://doi.org/10.1145/3551349.3556945}
+
+\bibitem[Saavedra et al.(2023)]{saavedra2023}
+Nuno Saavedra, Jo\~{a}o Gon\c{c}alves, Miguel Henriques, Jo\~{a}o F. Ferreira,
+and Alexandra Mendes.
+\newblock Polyglot Code Smell Detection for Infrastructure as Code with GLITCH.
+\newblock arXiv:2308.09458, 2023.
+
+\bibitem[St\"{o}ckle et al.(2020)]{stockle2020}
+Patrick St\"{o}ckle, Bernd Grobauer, and Alexander Pretschner.
+\newblock Automated Implementation of Windows-related Security-Configuration
+Guides.
+\newblock \emph{35th IEEE/ACM International Conference on Automated Software
+Engineering (ASE '20)}, ACM, 2020.
+\newblock \url{https://doi.org/10.1145/3324884.3416540}
+
+\bibitem[St\"{o}ckle et al.(2022)]{stockle2022}
+Patrick St\"{o}ckle, Ionut Pruteanu, Bernd Grobauer, and Alexander Pretschner.
+\newblock Hardening with Scapolite: a DevOps-based Approach for Improved
+Authoring and Testing of Security-Configuration Guides in Large-Scale
+Organizations.
+\newblock arXiv:2209.08824, 2022.
+
+\bibitem[St\"{o}ckle et al.(2023)]{stockle2023}
+Patrick St\"{o}ckle et al.
+\newblock Better Safe Than Sorry! Automated Identification of
+Functionality-Breaking Security-Configuration Rules.
+\newblock \emph{ACM/IEEE International Conference on Automation of Software
+Test (AST '23)}, 2023.
+
+\end{thebibliography}
+
+\end{document}

@@ -42,7 +42,7 @@ coverage in the first case and in the second. We therefore measure
 the source tree or the published datastream.
 
 The datastream is not a viable measurement target for a separate reason,
-developed in Section [X]: it carries no representation of test coverage at all.
+developed in Section II-C: it carries no representation of test coverage at all.
 
 ## C. Build configuration and its constraints
 
@@ -187,7 +187,7 @@ outcome: it denotes a rule for which the build produced an output directory
 although the instrument can account for no scenario that should have been
 written there. Across `fedora`, `rhel9` and `rhel10` the category was empty. On
 `ubuntu2404` it contained exactly one rule, and that rule is the subject of
-Section [Y].
+Section III-J.
 
 ## H. Cause attribution
 
