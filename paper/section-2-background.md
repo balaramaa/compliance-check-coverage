@@ -142,26 +142,33 @@ check detects the condition it describes, and it provides no mechanism by which
 a consumer could tell.
 
 **Empirical study of the same project.** Ruohonen, Tuli and Morita present the
-closest prior work: an exploratory case study of ComplianceAsCode examining
-roughly 1,500 unique rules across 14 Linux releases from five vendors [arXiv
-2603.01520, 2026]. They ask which external standards the rules reference, how
-rule inventories differ by vendor, how similar the underlying code snippets are,
-and whether rules map to the essential requirements of the EU Cyber Resilience
-Act.
+closest prior work: an exploratory case study of ComplianceAsCode examining a
+little over 1,500 unique rules across 14 Linux releases from five vendors [arXiv
+2603.01520, 2026]. They ask whether rule and guide counts differ statistically
+across vendors and release histories, how similar rules are to one another,
+which security controls the rules reference, and how well the rules map to the
+essential cybersecurity requirements of the EU Cyber Resilience Act.
 
-Their notion of *coverage* is the breadth of a vendor's rule inventory — which
-controls a distribution's guides address. Ours is whether a rule the project
-ships has ever been exercised against the condition it detects. The two are
-orthogonal: a vendor with broad control coverage may have thin test coverage,
-and Section IV-D shows this varies within a single product by profile.
+Two differences separate that study from this one, and both are worth stating
+because a reader could otherwise take the papers to be measuring the same thing.
 
-One methodological point separates the studies and bears on why this measurement
-had not been made. Ruohonen et al. retrieve their data from the project's
-published archive. As Section II-C establishes, that archive cannot carry test
-information: scenario rendering is disabled by default, XCCDF has no element for
-test coverage, and the applicable scenario set for a product exists only after a
-build with `--render-test-scenarios`. A study of the published artifacts is
-therefore structurally unable to reach the question we ask, whatever its scope.
+The first is the meaning of *coverage*. In their study it denotes counts:
+guides and unique rules per release, and, for controls, how many rules
+reference each control and how many products and vendors use it. In ours it
+denotes whether a shipped rule has been exercised against the condition it
+detects. The two are orthogonal. A product with a broad rule inventory may have
+thin test coverage, and Section IV-D shows the latter varying by profile within
+a single product.
+
+The second is methodological, and it bears on why this measurement had not been
+made. Ruohonen et al. retrieve their dataset from the project's published guides
+index — the rendered HTML documentation of each release. As Section II-C
+establishes, no published artifact of this project carries test information:
+scenario rendering is disabled by default, XCCDF has no element for test
+coverage, and the applicable scenario set for a product exists only after a
+build invoked with `--render-test-scenarios`. A study drawing on published
+output is therefore structurally unable to reach the question we ask, however
+broad its scope. Answering it requires building the products.
 
 **Reuse of the content as a test corpus.** A separate line of work consumes
 ComplianceAsCode rather than studying it. The Swiss National Supercomputing

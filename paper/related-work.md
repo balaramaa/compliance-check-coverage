@@ -99,8 +99,25 @@ address. Ours is whether a shipped rule has been exercised against the condition
 it detects. Orthogonal — and Section IV-D shows test coverage varies by profile
 *within* a single product.
 
-**The decisive methodological point.** They retrieve data from the project's
-published online archive. That archive structurally cannot carry test coverage:
+**Read in full 8 December 2026.** Confirmed: the full text never mentions test
+scenarios, a test suite, Automatus, `.pass.sh`/`.fail.sh` files, or any check
+that rules detect violations. "Testing" appears only inside the CRA requirement
+list and in external references. Their "validation sample" is 500 rules used to
+check the authors' own CRA mappings, not the rules themselves.
+
+Their four RQs: (1) statistical differences between five distributions and their
+release histories in rule and guide coverage; (2) how statistically similar the
+rules are; (3) which security controls the rules and guides cover; (4) how well
+the rules map to the CRA's essential requirements.
+
+They never define "coverage". From their tables it means counts — guides and
+unique rules per release, and for controls the number of rules referencing each
+one and the number of products and vendors using it.
+
+**The decisive methodological point.** Their dataset was retrieved on
+20 November 2025 from the project's online *guides index*
+(complianceascode.github.io/content-pages/guides/index.html) — the rendered HTML
+documentation, a step further from the build than the datastream. That archive structurally cannot carry test coverage:
 scenario rendering is off by default, XCCDF has no element for it, and the
 applicable scenario set exists only after a build with
 `--render-test-scenarios`. A study of published artifacts cannot reach our
@@ -145,5 +162,7 @@ violated.
   Ansible and Chef replication study; GLITCH (ASE 2022).
 - Tier 3 to cite without full review: NIST SP 800-126r2 (SCAP 1.2), NISTIR
   7275r4 (XCCDF 1.2).
-- Read Ruohonen et al. in full before submission; the arXiv HTML was rate-limited
-  on 8 December and only the abstract and summaries were available.
+- Obtain the Ruohonen et al. PDF for exact table and page references before
+  submission. The full text has been checked for test-related content (none) and
+  for data source, RQs and the use of "coverage"; what remains is citation
+  detail.
