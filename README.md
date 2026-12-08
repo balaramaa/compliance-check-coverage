@@ -1,29 +1,30 @@
 # compliance-check-coverage
 
-Measuring how much of a CIS Benchmark a compliance scanner actually
-evaluates.
+Measuring whether compliance content carries evidence that its own checks
+detect the conditions they describe.
 
-When a scanner reports a result for a control, operators assume a check
-ran. This project tests that assumption systematically across tools,
-distributions and benchmark versions.
+A compliance scan emits a verdict for each rule, and auditors accept those
+verdicts. Whether the check behind a verdict can report a violation is a
+property of the content, not of the scanner. This project measures it.
 
-Work in progress. Started November 2026.
+The distinction is an asymmetry in what a test establishes. A `.pass.sh`
+scenario configures a compliant system and asserts a pass; a check that
+unconditionally returns `pass` satisfies every such scenario ever written for
+it. Only a `.fail.sh` scenario configures the violation and asserts that the
+check reports it. A rule counts as covered here if the build rendered at least
+one `.fail.sh` for it.
 
-## Status
+## Paper
 
-- [x] Phase 0 — proof of concept (27 Nov 2026)
-- [x] Phase A — measurement harness (4 Dec 2026)
-- [ ] Phase B — multiple tools and distributions
-- [ ] Phase C — taxonomy of causes
-- [ ] Phase D — write-up (methodology drafted)
+The measurement is written up and submitted to *Empirical Software
+Engineering* (December 2026): "Negative Test Evidence in Compliance Content: A
+Measurement of ComplianceAsCode." Sources are under `paper/`; `paper/tex/`
+builds the manuscript.
 
-## Phase A results
+## Results
 
-Per-product test-scenario coverage in ComplianceAsCode/content, measured at
-commit `63db46f8`. A rule counts as covered if the build rendered at least one
-`.fail.sh` scenario for it — a `.pass.sh` alone shows only that the check does
-not fire on a compliant system, which a check that always returns `pass` would
-also satisfy.
+Per-product test-scenario coverage in ComplianceAsCode/content at commit
+`63db46f8`.
 
 | Product | Rules selected | With negative evidence | Without | |
 | --- | ---: | ---: | ---: | ---: |
@@ -40,12 +41,28 @@ Measurement reads build artifacts rather than source, because templated
 scenarios do not exist per-rule in source: they are rendered at build time and
 then filtered by product applicability. Scenario rendering is off by default
 (`SSG_BUILT_TESTS_ENABLED`), so the coverage information exists only in a build
-that explicitly requests it.
+that explicitly requests it, and no artifact a downstream consumer installs
+carries it at all.
 
-Full per-rule results are in `phase-a/coverage-<product>-<date>.csv`; run
-output, including per-profile and cause breakdowns, is in the matching
-`summary-` file. Methodology is written up in
-`paper/section-3-methodology.md`.
+## Scope
+
+Four products of one project at one revision, plus `sle15` measured across two
+revisions to confirm the fix below. Coverage is a property of a product at a
+point in time; these figures should not be read as characterising the project
+generally or at other revisions. The procedure is revision-independent — the
+instrument takes a content root and a product identifier and reproduces on any
+checkout.
+
+## Files
+
+| | |
+| --- | --- |
+| `phase-a/measure_coverage.py` | the instrument |
+| `phase-a/coverage-<product>-<date>.csv` | per-rule results, one row per selected rule |
+| `phase-a/summary-<product>-<date>.txt` | run output: per-profile and cause breakdowns |
+| `paper/analysis/*.py` | scripts reproducing every figure and table in the paper |
+| `paper/section-3-methodology.md` | methodology in full |
+| `phase0-2026-11-27/` | proof of concept |
 
 ## Upstream contributions
 
@@ -87,7 +104,23 @@ Note that `build_product` begins with `rm -rf build/*`, so each product build
 destroys the previous one. Measure immediately after each build; products
 cannot be built as a batch and measured afterwards.
 
-## Subject tools
+## Reproducing
 
-ComplianceAsCode / scap-security-guide (OpenSCAP), ansible-lockdown,
-CIS-CAT, cloud vendor hardened images.
+Requires a ComplianceAsCode/content checkout and its build dependencies.
+
+```bash
+cd /path/to/content
+./build_product <product> --render-test-scenarios
+
+python3 phase-a/measure_coverage.py /path/to/content <product> \
+  --csv coverage-<product>-$(date +%F).csv \
+  | tee summary-<product>-$(date +%F).txt
+```
+
+Each run prints a provenance header — date, content root, content SHA, product
+and the exact build command — and asserts that its histograms sum to the row
+count and that the CSV line count matches.
+
+Note that `build_product` begins with `rm -rf build/*`, so each product build
+destroys the previous one. Measure immediately after each build; products
+cannot be built as a batch and measured afterwards.
