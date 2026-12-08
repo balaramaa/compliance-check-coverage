@@ -12,14 +12,19 @@ inspection does not scale, so the requirements are expressed in machine-readable
 form and evaluated by a scanner.
 
 The Security Content Automation Protocol (SCAP) is the NIST specification suite
-that standardises this [NIST SP 800-126r2]. Two of its components matter here.
-XCCDF [NISTIR 7275r4] expresses a *benchmark*: a set of `Rule` elements, each
-with a title, rationale, severity and references, grouped into *profiles* that
-select a subset for a particular regime. OVAL expresses the *check* a rule
-performs — the machine state to interrogate and the condition that constitutes
-compliance. A scanner such as OpenSCAP reads a *datastream* bundling both,
-evaluates each selected rule against the running system, and emits a per-rule
-verdict of pass, fail, notapplicable or error.
+that standardises this. The project under study emits SCAP 1.3 datastreams,
+specified in NIST SP 800-126 Rev. 3 and its annex SP 800-126A; the build
+validates its output against that version (`cmake/SSGCommon.cmake:1051`). SCAP
+1.4 was published in June 2026, but 1.3 remains the effective version.
+
+Two SCAP components matter here. XCCDF 1.2 [NISTIR 7275r4] expresses a
+*benchmark*: a set of `Rule` elements, each with a title, rationale, severity
+and references, grouped into *profiles* that select a subset for a particular
+regime. OVAL expresses the *check* a rule performs — the machine state to
+interrogate and the condition that constitutes compliance. A scanner such as
+OpenSCAP reads a *datastream* bundling both, evaluates each selected rule
+against the running system, and emits a per-rule verdict of pass, fail,
+notapplicable or error.
 
 The verdict is the artifact that carries authority. It is filed with auditors,
 drives remediation and, on large estates, is the only representation of the

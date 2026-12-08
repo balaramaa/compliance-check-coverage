@@ -80,6 +80,17 @@ from any other addition. We have proposed a step in this direction upstream
 None of this changes what the content does. It changes what the project and its
 consumers can see about it.
 
+The cost of that invisibility is measurable in the one case we can date. The
+defect of Section III-J was introduced on 10 June 2021 and corrected on
+4 December 2026: 66 months, during which 28 commits touched the affected rule.
+For comparison, Rahman et al. report a median lifetime of 20 months for security
+smells in infrastructure-as-code scripts, with a maximum of 98 [ICSE 2019]. A
+defect in the validating infrastructure survived more than three times their
+median — and the comparison understates the difference in kind, because a
+security smell is at least visible to a linter. Nothing in this project's build,
+output or documentation would have reported the defect in question. It was found
+only because something was built to look for it.
+
 ## D. Why coverage tracks scrutiny
 
 The CIS differential holds in all four products and is large. We offer an

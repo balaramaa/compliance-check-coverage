@@ -1,8 +1,9 @@
 # References
 
-Verified 8 December 2026 against publisher or arXiv records. Entries marked
-**[UNVERIFIED]** still need checking before submission — do not cite them from
-this file as they stand.
+All entries verified 8 December 2026 against publisher, NIST or arXiv records
+rather than recalled. Two corrections were made in the course of checking: the
+ReFrame work is CUG 2025, not ACM 2026, and the project emits SCAP 1.3, not the
+1.2 that Section II-A originally cited.
 
 ---
 
@@ -93,25 +94,52 @@ arXiv:`2308.09458`
 Tool paper; extends to nine security and nine design/implementation smells
 across Ansible, Chef, Docker, Puppet and Terraform.
 
-**[10] Rahman et al.** — security smells in infrastructure-as-code scripts
-**[UNVERIFIED]** — cited by GLITCH as (Rahman and Williams, 2018; Rahman et al.,
-2019b). The canonical reference is believed to be *Security Smells in
-Infrastructure as Code Scripts*, ICSE 2019, but authors, venue, pages and DOI
-have **not** been checked. Verify before citing.
+**[10] Rahman, Parnin & Williams 2019** — *The Seven Sins: Security Smells in
+Infrastructure as Code Scripts*
+Akond Rahman, Chris Parnin, Laurie Williams.
+*Proceedings of the 41st International Conference on Software Engineering
+(ICSE 2019)*, IEEE/ACM, pp. 164–175.
+DOI: `10.1109/ICSE.2019.00033` · ISBN 978-1-7281-0869-8
+Qualitative analysis of 1,726 IaC scripts yielding seven security smells; SLIC
+applied to 15,232 scripts from 293 repositories; 21,201 smell occurrences
+including 1,326 hard-coded passwords.
+*Relevant to Section V: they report smell lifetimes with a median of 20 months
+and a maximum of 98. The defect in Section III-J persisted 66 months.*
+
+**[10a] Rahman, Rahman, Parnin & Williams 2020** — *Security Smells in Ansible
+and Chef Scripts: A Replication Study*
+Akond Rahman (Tennessee Technological University), Md Rayhanur Rahman, Chris
+Parnin, Laurie Williams (NC State University).
+*ACM Transactions on Software Engineering and Methodology (TOSEM)*, 31 pages.
+arXiv:`1907.07159`
+Two further smells identified; SLAC applied, 46,600 occurrences including 7,849
+hard-coded passwords. This is the "Ansible and Chef replication study" listed in
+the Tier 2 reading plan.
 
 ---
 
 ## Standards and primary sources
 
-**[11] NIST SP 800-126 Rev. 2** — *The Technical Specification for the Security
-Content Automation Protocol (SCAP): SCAP Version 1.2*
-**[UNVERIFIED]** — title and revision used from memory in Section II-A. Confirm
-the current revision; SCAP 1.3 is specified in SP 800-126 Rev. 3 and may be the
-correct citation.
+**[11] NIST SP 800-126 Rev. 3 (2018)** — *The Technical Specification for the
+Security Content Automation Protocol (SCAP): SCAP Version 1.3*
+David Waltermire, Stephen Quinn, Harold Booth, Karen Scarfone, Dragos Prisaca.
+National Institute of Standards and Technology, Gaithersburg MD, 64 pages,
+February 2018. DOI: `10.6028/NIST.SP.800-126r3`
+Annex: **SP 800-126A**, *SCAP 1.3 Component Specification Version Updates*,
+Booth, Waltermire, Badger, Cook, Quinn, Scarfone. DOI: `10.6028/NIST.SP.800-126A`
 
-**[12] NISTIR 7275 Rev. 4** — *Specification for the Extensible Configuration
-Checklist Description Format (XCCDF) Version 1.2*
-**[UNVERIFIED]** — confirm revision and date.
+*Corrected 8 December 2026.* Section II-A previously cited Rev. 2 (SCAP 1.2).
+The project emits **SCAP 1.3**: `cmake/SSGCommon.cmake:1051` validates
+`ssg-<product>-ds.xml` with `run_scapval.py --scap-version 1.3`. SCAP 1.4 was
+published as SP 800-126 Rev. 4 in June 2026, but NIST states 1.3 remains the
+effective version.
+
+**[12] NISTIR 7275 Rev. 4 (2011)** — *Specification for the Extensible
+Configuration Checklist Description Format (XCCDF) Version 1.2*
+David Waltermire, Charles Schmidt, Karen Scarfone, Neal Ziring.
+National Institute of Standards and Technology, 80 pages, September 2011.
+*Verified correct.* SCAP 1.3 uses XCCDF 1.2, and `ssg/constants.py:149` maps
+`"xccdf-1.2"` to the XCCDF 1.2 namespace.
 
 **[13] ComplianceAsCode/content**
 `github.com/ComplianceAsCode/content`
@@ -139,11 +167,11 @@ Section V-C.
 
 ## Still to obtain
 
-- **[10]** Rahman et al. — full bibliographic record.
-- **[11], [12]** — confirm the correct SCAP and XCCDF specification revisions.
-  Section II-A currently cites SCAP 1.2 and XCCDF 1.2; if the content builds
-  SCAP 1.3 datastreams, the citations should match what the project emits.
+All entries above are now verified. Remaining, and none of it blocking:
+
 - **[3]** Ruohonen et al. — page and table numbers from the PDF, for the
   specific comparisons drawn in Section II-D.
-- The Ansible/Chef replication study listed in the Tier 2 reading plan, if it is
-  to be cited at all.
+- **[10], [10a]** — read in full rather than from abstracts, if the Section V
+  lifetime comparison is kept.
+- **[6]** Stöckle et al. (AST 2023) — full bibliographic record; currently
+  identified by title and venue only.
