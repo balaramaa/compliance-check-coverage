@@ -200,11 +200,28 @@ whether they do is the obvious continuation.
 
 ## G. Threats to validity
 
+We follow the categories conventional in this literature, pairing each threat
+with what we did about it.
+
 **Construct.** Our coverage predicate is the presence of at least one `.fail.sh`
 scenario. This measures whether negative evidence exists, not whether it is
 sufficient, nor whether the scenario passes when executed. We do not execute
 scenarios. A rule counted as covered may have inadequate negative evidence, so
-reported coverage is an upper bound.
+reported coverage is an upper bound. *Mitigation:* the predicate is taken from
+the build system's own definition of a scenario file rather than a convention of
+ours (Section III-E), and Section III-F states what the asymmetry between
+positive and negative scenarios can and cannot establish.
+
+**Conclusion.** Our figures are a census rather than a sample. The instrument
+reads every rule selected by every profile each product ships, so there is no
+sampling error and no inference from a subset to a population, and confidence
+intervals would be meaningless. Two consequences follow. Differences between
+products are differences in fact, not estimates. But the design is observational
+and cannot support causal claims: Section IV-D establishes that profile breadth
+and CIS membership are confounded in this corpus, and we report that rather than
+attributing the association to either. *Mitigation:* interpretations are labelled
+as interpretations throughout Section V, and the mechanisms we cannot separate
+are named in Section V-D.
 
 **Internal.** Availability counts rely on `definition_location` in the rendered
 rule JSON to locate a rule's source directory. Where that field is absent the
@@ -212,13 +229,26 @@ instrument records zero local scenarios, which could misattribute a cause as
 `never_authored`. Template scenario counts are per template, not per rule
 instance, and the applicability filter may reduce the effective count for a
 particular rule; this affects cause attribution, not the headline coverage
-figure, which is derived from rendered output alone.
+figure, which is derived from rendered output alone. *Mitigation:* the
+instrument asserts four invariants at runtime (Section III-J), and headline
+coverage is computed from rendered output alone so that it does not inherit this
+risk.
+
+The instrument is a counter rather than a detector, so precision and recall do
+not characterise it in the way they characterise a smell or misconfiguration
+analyser. It classifies files by the suffix predicate the build itself applies;
+a false positive would require the build and the instrument to disagree about
+what a scenario file is, which Section III-E forecloses by taking the predicate
+from the build. The residual risk is the attribution error above, which affects
+cause rather than coverage.
 
 **External.** Four products at one revision. Coverage is a property of a product
 at a point in time, and the figures reported should not be read as
-characterising the project generally or at other revisions. The measurement
-procedure, however, is revision-independent: the instrument takes a content root
-and a product identifier, and reproduces on any checkout.
+characterising the project generally or at other revisions. *Mitigation:* the
+measurement procedure is revision-independent — the instrument takes a content
+root and a product identifier and reproduces on any checkout — and the four
+products were chosen to span distributions with different lineages, release
+cadences and profile sets.
 
 **Reproducibility.** The instrument, the four per-product CSVs and the
 corresponding summary outputs are available at

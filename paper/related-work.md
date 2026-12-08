@@ -156,10 +156,45 @@ explicitly: *"The format of the file name is
 the project's own documentation of the convention that the defective files
 violated.
 
-## Still to do
+---
 
-- Tier 2 reading for vocabulary: Rahman et al. on security smells in IaC; the
-  Ansible and Chef replication study; GLITCH (ASE 2022).
+## Tier 2 reading, done 8 December 2026
+
+Read Rahman et al. (ICSE 2019 / TOSEM replication) and GLITCH (ASE 2022) for the
+conventions this community expects. Four gaps found, all now closed.
+
+**"Answer to RQ" statements.** Both papers close each research question with an
+explicit restatement of the finding — Rahman in "Answer to RQ" subsections,
+GLITCH in a paragraph per RQ in Section 6.1. This paper had none. Added at the
+end of IV-A to IV-D.
+
+**Threats taxonomy.** Both use *conclusion, internal, external*; GLITCH does not
+use "construct" at all. This paper used *construct, internal, external,
+reproducibility* — missing conclusion validity, which is where the census
+argument belongs. Added.
+
+**Each threat paired with its mitigation.** GLITCH does this explicitly. Now
+done here.
+
+**Threats placement.** GLITCH puts them in 6.3, after the RQ answers and the
+practical implications. This confirms the move from III-K to V-G was right.
+
+**Where we differ, deliberately.** Both papers normalise with two metrics —
+smell density per 1,000 lines and Script%, the share of scripts with at least
+one occurrence. We report only a proportion, because there is no line-count
+analogue for a rule: a rule either has negative evidence or does not. Both also
+validate with manually annotated oracle datasets and report precision and
+recall. That does not transfer: GLITCH is a detector with heuristic rules, where
+ours is a counter applying the build's own suffix predicate. Section V-G now
+says so rather than leaving a reviewer to wonder why no precision figure
+appears.
+
+**Terminology worth noting.** Their unit vocabulary is "occurrence" against
+"script"; ours is the product-rule pair against the distinct rule. The
+distinction between the two bit this paper twice (Sections IV-B and IV-C), which
+is a reason to keep stating which is meant.
+
+## Still to do
 - Tier 3 to cite without full review: NIST SP 800-126r2 (SCAP 1.2), NISTIR
   7275r4 (XCCDF 1.2).
 - Obtain the Ruohonen et al. PDF for exact table and page references before

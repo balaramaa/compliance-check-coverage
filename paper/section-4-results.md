@@ -50,6 +50,11 @@ compliant system and has never asserted that it fires on a non-compliant one.
 four products at this revision; the single occurrence that motivated Section
 III-J arose on `ubuntu2404` and is treated there.
 
+**Answer to RQ1.** Between 4.9% and 13.6% of the rules a product selects into a
+shipped profile carry no negative test evidence, and 9.6% across the four
+products jointly. Coverage is a property of a product rather than of the
+project: a single project-level figure would describe none of the four.
+
 **Table 2. Status distribution.**
 
 | Status | `fedora` | `rhel9` | `rhel10` | `ubuntu2404` | Total |
@@ -171,6 +176,12 @@ on `fedora`, 40 of 155 on `rhel9`, 25 of 81 on `rhel10`, 11 of 32 on
 than hand-written ones, although 44 of the project's 65 templates ship at least
 one scenario.
 
+**Answer to RQ2.** Seven in ten uncovered rules have no scenario authored
+anywhere. The remainder have scenarios that exist and do not reach the product:
+72 pairs through platform filtering and 39 — 13 distinct rules — through
+explicit per-rule configuration. Status and cause are tightly coupled, with six
+combinations accounting for all 418 cases.
+
 ## C. RQ3 — Consistency across products
 
 Joining the four per-product results on `rule_id` yields 1,829 distinct rules
@@ -246,6 +257,12 @@ then current; a later product selects the same rule but is not named in the
 line, and the scenario is silently withheld. Section III-C established that no
 diagnostic is emitted when this occurs under a default build, so the condition
 is not observable without measurement of the kind reported here.
+
+**Answer to RQ3.** Of 1,829 distinct rules, 1,598 are covered on every product
+that selects them, 193 on none, and 38 on some products but not others. The last
+class is almost entirely platform filtering, concentrates in PAM and
+audit-dispatch rules, and is the cheapest to address, since the scenario already
+exists and runs elsewhere.
 
 ## D. RQ4 — Coverage, profile breadth, and CIS membership
 
@@ -337,6 +354,13 @@ consequence is the same in either account: an organisation scanning against a
 narrow or bespoke profile draws on a materially less validated population than
 one scanning against a widely shared profile, and nothing in the published
 datastream distinguishes the two.
+
+**Answer to RQ4.** Coverage tracks profile breadth monotonically, from 18.5% of
+singly-selected rules lacking negative evidence to 2.7% of rules selected by six
+or more profiles. CIS membership is confounded with breadth; holding breadth at
+three profiles or more reduces the apparent CIS advantage from three-to-ninefold
+to 2.7×. Something survives that control, and this design cannot determine what
+produces it.
 
 ## E. Summary of findings
 
