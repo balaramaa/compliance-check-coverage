@@ -74,3 +74,25 @@ for rule in sorted(nr):
     ps=sorted(p for p,r,_ in named if r==rule)
     d=next(d for _,r,d in named if r==rule)
     print(f"  {rule[:40]:40} {len(ps):4}      {d}")
+
+print("\n=== 6. The audit cluster: structural, or a naming artifact? ===\n")
+allr=set().union(*[set(r['rule_id'] for r in rows[p]) for p in F])
+idx={p:{r['rule_id']:r for r in rows[p]} for p in F}
+cov={p:{k:(v['status']=='tested_with_negative') for k,v in idx[p].items()} for p in F}
+never=sorted(r for r in allr if not any(cov[p].get(r,False) for p in F))
+aud=[r for r in never if r.split('_')[0]=='audit']
+tot={r for p in F for r in idx[p] if r.split('_')[0]=='audit'}
+print(f"  audit-prefixed rules selected anywhere : {len(tot)}")
+print(f"  of which covered nowhere               : {len(aud)}  ({100*len(aud)/len(tot):.0f}%)")
+nprof=collections.Counter()
+cause=collections.Counter()
+for r in aud:
+    for p in F:
+        if r in idx[p]:
+            nprof[idx[p][r]['n_profiles']]+=1
+            cause[idx[p][r]['cause']]+=1
+            break
+print(f"  profiles selecting them                : {dict(nprof)}")
+print(f"  causes                                 : {dict(cause)}")
+print("  NOTE: all singly selected, so this cluster is not independent of the")
+print("        profile-breadth gradient in section 3 above.")

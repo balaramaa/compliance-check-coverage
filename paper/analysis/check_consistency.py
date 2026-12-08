@@ -70,6 +70,9 @@ CHECKS = [
     ('config pairs sum to 39',           23 + 14 + 2 == 39),
     ('distinct config rules sum to 13',  8 + 5 == 13),
     ('six of eight deny a package removal', 6 + 1 + 1 == 8),
+    # audit cluster (Section IV-C)
+    ('audit cluster source dirs sum to 43', 32 + 10 + 1 == 43),
+    ('43 is 17% of 251 audit rules', abs(43 / 251 * 100 - 17) < 0.5),
 ]
 print('arithmetic')
 for label, ok in CHECKS:

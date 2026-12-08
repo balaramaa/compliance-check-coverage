@@ -196,9 +196,24 @@ four products, 24 by three, 103 by two and 56 by one.
 
 These rules cluster by subsystem rather than spreading evenly across the
 inventory. Of the 193, 43 belong to the audit configuration family, 10 to
-`zipl`, 8 to `dconf` and 7 to `ftp`. The audit family is the largest single
-untested area in the corpus and accounts for the same 43 rules on both `fedora`
-and `rhel9`.
+`zipl`, 8 to `dconf` and 7 to `ftp`.
+
+The audit cluster is structural rather than an artifact of rule naming: all 43
+live under a single source directory,
+`linux_os/guide/auditing/auditd_configure_rules/`, and 32 of those under one
+subdirectory, `audit_file_modification`. They are largely variations on a theme
+— the same audit requirement expressed for `open`, `openat` and
+`open_by_handle_at`, for `/etc/shadow`, `/etc/gshadow` and `/etc/group`. All 43
+carry cause `never_authored`.
+
+Two qualifications matter. First, the audit family is not neglected as a whole:
+251 audit-prefixed rules are selected somewhere across the four products, and
+the 43 are 17% of them. Second, and more consequentially, **every one of the 43
+is selected by exactly one profile.** The subsystem clustering reported here and
+the profile-breadth gradient of Section IV-D are therefore not independent
+observations. The largest untested cluster in the corpus is composed entirely of
+singly-selected rules, which is what the gradient predicts. Whether the
+subsystem adds anything beyond breadth, we cannot say from this design.
 
 The 38 rules in the third class are the more informative, for the reason given
 in Section III-I: a `.fail.sh` exists for each of them and executes on at least
@@ -340,7 +355,10 @@ datastream distinguishes the two.
    38 are covered on some products but not others. The latter class is almost
    entirely platform filtering and concentrates in PAM and audit-dispatch rules.
 5. Coverage gaps concentrate by subsystem: 43 of the 193 uncovered-everywhere
-   rules belong to the audit configuration family.
+   rules belong to the audit configuration family, all within one source
+   directory. They are 17% of the audit rules shipped, not the whole family,
+   and every one of them is selected by exactly one profile — so the clustering
+   is not independent of the breadth gradient in finding 6.
 6. Negative test evidence tracks profile breadth monotonically: 18.5% of
    singly-selected rules lack it, against 2.7% of rules selected by six or more
    profiles. Singly-selected rules are 35% of the population and 68% of the

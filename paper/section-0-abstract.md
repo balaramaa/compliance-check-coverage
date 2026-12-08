@@ -35,7 +35,8 @@ environment should not enter: for six of the eight, removing a package the
 harness depends on, the scanner among them. Across products, 193 of 1,829
 distinct rules are covered nowhere and 38 are covered on some products but not
 others, the latter almost entirely platform filtering. Gaps concentrate by
-subsystem: 43 of the 193 belong to the audit configuration family. The strongest
+subsystem: 43 of the 193 belong to the audit configuration family, all within
+one source directory, though every one of them is also singly selected. The strongest
 regularity is that coverage tracks how widely a rule is selected: 18.5% of
 singly-selected rules lack negative evidence, falling monotonically to 2.7% for
 rules selected by six or more profiles. A raw CIS-versus-rest comparison

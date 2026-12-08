@@ -238,8 +238,8 @@ rules have no scenario authored anywhere; the remainder have scenarios that
 exist and do not reach the product, through platform filtering or explicit
 per-rule configuration. Of 1,829 distinct rules, 193 are covered on no product
 that selects them and 38 on some products but not others. Gaps concentrate by
-subsystem, with 43 of the 193 in the audit configuration family, and by profile
-breadth: 18.5% of singly-selected rules lack negative evidence against 2.7% of
+subsystem, with 43 of the 193 in one audit-rules directory, and by profile
+breadth — the two not independently, since all 43 are singly selected: 18.5% of singly-selected rules lack negative evidence against 2.7% of
 those selected by six profiles or more, a gradient monotonic across six levels.
 A raw comparison of CIS against non-CIS rules appears to show a three- to
 ninefold advantage; the two are confounded, and holding breadth constant leaves
