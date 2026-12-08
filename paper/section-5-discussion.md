@@ -1,0 +1,183 @@
+# V. Discussion
+
+## A. What a compliance report warrants
+
+A scan result asserts a verdict for each selected rule. Our measurement
+establishes that, for between 4.9% and 13.6% of the rules a product ships,
+nothing in the project's own test corpus demonstrates that the check behind that
+verdict can report a violation. For those rules a `pass` is consistent with two
+distinct states of the world: the system is compliant, or the check does not
+detect non-compliance. Nothing the consumer receives distinguishes them.
+
+This does not mean those checks are wrong. Most are presumably correct; they
+were written by domain experts and reviewed. The claim is narrower and, we
+think, more useful: for those rules the project has not *demonstrated*
+correctness by the mechanism it uses everywhere else, and the consumer cannot
+tell which rules those are.
+
+The practical consequence falls unevenly, and Section IV-D says where. An
+organisation scanning against a CIS profile draws on a population where 2.0% to
+3.5% of rules lack negative evidence. The same organisation scanning the same
+systems against STIG or an ANSSI profile draws on one where the figure is three
+to nine times higher. Profile choice is usually made on regulatory grounds, with
+no reason to suspect it also selects a different standard of validation. It
+does.
+
+## B. Where remediation effort is cheapest
+
+The cause attribution in Section IV-B is actionable, because the three
+mechanisms differ by an order of magnitude in what they cost to address.
+
+**The 38 cross-product inconsistencies are the cheapest fix in the corpus.** For
+each, a `.fail.sh` scenario already exists and already executes on at least one
+product. Nothing needs to be written. What is required is a judgement about one
+`# platform` line: whether the product that currently receives no scenario
+should. Forty-two of the 44 occurrences are platform filtering, and they cluster
+— PAM rules filtered on `rhel10` but covered on `fedora` and `rhel9`, audit
+dispatch rules filtered variously. A maintainer working through the PAM cluster
+alone would resolve a substantial fraction.
+
+**The audit family is the largest single untested area.** Forty-three of the 193
+rules covered on no product belong to it, the same 43 on both `fedora` and
+`rhel9`. These require scenarios to be written, which is real effort, but the
+concentration means the effort is targetable: one contributor familiar with
+`auditd` configuration could address the largest coverage gap in the project.
+
+**The 39 configuration-restricted rules need a design answer rather than
+effort.** We return to them in Section V-E.
+
+## C. The visibility gap, and what would close it
+
+The deeper finding is not the size of the gap but its invisibility. Three
+distinct mechanisms remove negative evidence, and none of them produces any
+record that survives into an artifact a consumer sees.
+
+Closing this does not require new infrastructure, and two of the three steps are
+small.
+
+**Surface platform filtering.** `build_tests.py` already emits applicability
+decisions through the logging module at warning level. The information exists at
+build time and is discarded, because the script's `--log-level` argument
+defaults to `ERROR` and the invocation at `cmake/SSGCommon.cmake:797` does not
+override it. A rule whose scenarios were all written and all filtered out
+currently looks, in the build output, exactly like a rule for which nothing was
+ever written. Passing a lower level at the call site distinguishes them.
+
+**Record configuration restrictions where they are visible.** A deny-list naming
+`package-removed.fail.sh` is a per-rule decision recorded in a file few people
+read, with a consequence — this rule ships with positive evidence only — that no
+artifact states. Emitting it as rule metadata would make the trade-off explicit
+at the point where it matters.
+
+**Report coverage as a build output.** The instrument described here takes a
+content root and a product identifier and reproduces on any checkout. Running it
+as part of the build would make coverage a tracked property rather than a
+research finding, and would turn the regression case into a test: a rule newly
+selected into a profile without negative evidence is currently indistinguishable
+from any other addition. We have proposed a step in this direction upstream
+(ComplianceAsCode/content issue #15437).
+
+None of this changes what the content does. It changes what the project and its
+consumers can see about it.
+
+## D. Why coverage tracks scrutiny
+
+The CIS differential holds in all four products and is large. We offer an
+interpretation, while noting it is an interpretation rather than a measurement.
+
+CIS Benchmarks are externally published, independently audited, and the basis on
+which many organisations are assessed. A defect in CIS content is likely to be
+found by someone outside the project and reported. Profiles without that
+external audience lack the same feedback path: a check that silently fails to
+detect a violation produces a passing scan, a satisfied auditor and no
+complaint. The signal that would prompt a test to be written never arrives.
+
+If this account is right, the mechanism is general rather than specific to this
+project, and the prediction is that validation effort in any compliance content
+will concentrate where external scrutiny concentrates. That is testable on other
+corpora, and we think it is the most portable finding here.
+
+It also suggests the differential is self-reinforcing. CIS coverage is good
+partly because CIS content is used; content that is used less is tested less,
+which is a reason to use it less.
+
+## E. An open problem: checks whose violation breaks the harness
+
+The 23 rules whose `test_config.yml` names `.fail.sh` scenarios by filename
+deserve to be read as an engineering problem rather than an omission.
+
+The denied scenarios are those that remove a package from the system under test,
+and the affected rules include `package_openscap-scanner_installed`,
+`package_policycoreutils_installed` and `package_openssh-server_installed`.
+Exercising the negative case for "is the scanner installed?" requires removing
+the scanner. The scenario that would validate the check destroys the means of
+running it.
+
+The project's resolution — render the positive scenario, deny the negative ones
+— is defensible and may be the only practical choice within the current harness.
+But it means the rules verifying that the compliance infrastructure itself is
+present are precisely the rules whose checks are never exercised against their
+failure condition.
+
+We are not aware of a general solution. Possibilities include evaluating the
+check from outside the system under test, snapshotting and restoring around the
+destructive step, or ordering such scenarios last in a disposable environment.
+Each carries costs the current harness does not pay. We raise it because the
+measurement makes the problem visible and bounded: 23 rules, four deny-list
+idioms, one underlying conflict.
+
+## F. Generalisability and limits
+
+The measurement covers four products of one project at one revision, and
+Section III-K states the threats in full. Three points bear on how far the
+findings travel.
+
+The *procedure* is revision-independent and product-independent: it takes a
+content root and a product identifier. The *figures* are not. Coverage is a
+property of a product at a revision, and should not be read as characterising
+the project generally or at other times.
+
+We do not execute scenarios. A rule counted as covered has a `.fail.sh` that was
+rendered; whether that scenario passes when run, and whether it exercises the
+non-compliant states that matter, are separate questions. Reported coverage is
+therefore an upper bound, and the gap between "negative evidence exists" and
+"the check is correct" is exactly where the scanner-evaluation methods of Eom et
+al. and Krieger et al. apply. The natural next step is to run those methods
+against the rules this measurement identifies, rather than against a sample.
+
+Finally, the structural findings — gaps concentrating by subsystem, coverage
+tracking external scrutiny, validation removed by configuration where the
+scenario would break the harness — are mechanisms rather than magnitudes. They
+are what we would expect to recur in other compliance corpora, and testing
+whether they do is the obvious continuation.
+
+# VI. Conclusion
+
+Automated compliance assessment rests on checks whose detection behaviour is
+assumed rather than displayed. We defined test-scenario coverage for compliance
+content, built an instrument that computes it from the artifacts a build already
+produces, and measured four products of ComplianceAsCode at a single revision.
+
+Across 4,373 profile-selected product-rule pairs, 418 — 9.6% — ship without any
+scenario that places the system in a non-compliant state and asserts that the
+check reports it, ranging from 4.9% to 13.6% by product. Seven in ten of those
+rules have no scenario authored anywhere; the remainder have scenarios that
+exist and do not reach the product, through platform filtering or explicit
+per-rule configuration. Of 1,829 distinct rules, 193 are covered on no product
+that selects them and 38 on some products but not others. Gaps concentrate by
+subsystem, with 43 of the 193 in the audit configuration family. Rules selected
+by a CIS profile are three to nine times better covered than rules outside one,
+in every product measured.
+
+The instrument's residual category, built to hold cases the classification could
+not account for, held exactly one rule across four products. Its two scenarios
+had been named with an underscore where the convention requires a full stop, so
+the build had never recognised them as tests and they had never executed on any
+product in the five and a half years since they were written. The correction was
+accepted upstream.
+
+None of this is a claim that the content is wrong. It is a claim that the
+evidence distinguishing a check that works from one that has never been
+contradicted is absent for roughly one rule in ten, that its absence has
+structure, and that no artifact a consumer receives makes any of it visible.
+Each of those is addressable, and the last is nearly free.
