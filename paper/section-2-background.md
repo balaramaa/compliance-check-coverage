@@ -171,12 +171,30 @@ output is therefore structurally unable to reach the question we ask, however
 broad its scope. Answering it requires building the products.
 
 **Reuse of the content as a test corpus.** A separate line of work consumes
-ComplianceAsCode rather than studying it. The Swiss National Supercomputing
-Centre generate roughly 1,200 portable compliance tests from the project's
-controls and rules files, executing them through the ReFrame framework against
-STIG, ANSSI BP-28-enhanced and an internal standard [ACM, 2026]. Their
-direction is the inverse of ours: they treat the content as a source of tests
-for systems, where we ask what tests the content carries for itself.
+ComplianceAsCode rather than studying it. Holanda Rusu et al., at the Swiss
+National Supercomputing Centre, port the project's checks into ReFrame, a
+regression-testing framework already adopted there, producing over 1,200
+security compliance checks covering DISA STIG, ANSSI BP-28-enhanced and CSCS
+internal policy, together with a custom OSCAP-like report generator [CUG 2025].
+Their direction is the inverse of ours: they treat the content as a source of
+tests for systems, where we ask what tests the content carries for itself.
+
+**Testing security-configuration guides.** Stöckle et al. address guide testing
+directly in an industrial setting. Their Scapolite work describes centrally
+maintained security-configuration guides at Siemens carrying machine-readable
+information for both implementation and validation of each configuration step,
+and argues that "rigorous testing of security-configuration guides and automated
+mechanisms for their implementation and validation are necessary since erroneous
+implementations or checks of hardening guides may severely impact systems'
+security and functionality" [arXiv 2209.08824]. A later paper identifies
+configuration rules that break system functionality [AST 2023].
+
+That work establishes the need and builds organisational process around it. It
+does not measure, for an existing public corpus, how much of it has in fact been
+validated — which is the gap this paper addresses. Ruohonen et al. make a
+related observation about the field: academic hardening research "seems to be
+about using existing hardening benchmarks, standards, and guidelines instead of
+the benchmarks, standards, and guidelines themselves."
 
 **Infrastructure-as-code quality.** A broader literature examines defects and
 security smells in infrastructure-as-code artifacts [Rahman et al.; GLITCH].
