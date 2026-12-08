@@ -166,12 +166,23 @@ But it means the rules verifying that the compliance infrastructure itself is
 present are precisely the rules whose checks are never exercised against their
 failure condition.
 
-We are not aware of a general solution. Possibilities include evaluating the
-check from outside the system under test, snapshotting and restoring around the
-destructive step, or ordering such scenarios last in a disposable environment.
-Each carries costs the current harness does not pay. We raise it because the
-measurement makes the problem visible and bounded: 23 rules, four deny-list
-idioms, one underlying conflict.
+The problem has a close relative in the literature. Stöckle et al. identify
+*breaking rules* — rules in CIS security-configuration guides whose application
+breaks at least one system functionality — and use combinatorial testing and
+machine learning to find them automatically [AST 2023]. The conflict there is
+between hardening a system and keeping it usable; the conflict here is between
+validating a check and keeping the test environment usable. The eight rules of
+this section are not breaking rules in their sense — applying them is harmless,
+and it is the *scenario demonstrating the violation* that cannot safely be run.
+The same structure appears at a different point in the lifecycle, and it is
+suggestive that both arise in content serving the same benchmarks.
+
+We are not aware of a general solution to the testing form of it. Possibilities
+include evaluating the check from outside the system under test, snapshotting
+and restoring around the destructive step, or ordering such scenarios last in a
+disposable environment. Each carries costs the current harness does not pay. We
+raise it because the measurement makes the problem visible and bounded: eight
+rules, two kinds of difficulty, one underlying conflict.
 
 ## F. Generalisability and limits
 

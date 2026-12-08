@@ -61,12 +61,19 @@ arXiv:`2209.08824`
 Siemens' centrally maintained guides carry machine-readable information for both
 implementation and validation of each configuration step.
 
-**[6] Stöckle et al. 2023** — *Better Safe Than Sorry! Automated Identification
-of Functionality-Breaking Security-Configuration Rules*
-*ACM/IEEE International Conference on Automation of Software Test (AST '23)*,
-2023.
-Relevant to Section V-E: configuration rules whose enforcement breaks
-functionality, adjacent to scenarios whose execution breaks the test harness.
+**[6] Stöckle, Sammereier, Grobauer & Pretschner 2023** — *Better Safe Than
+Sorry! Automated Identification of Functionality-Breaking Security-Configuration
+Rules*
+Patrick Stöckle (TU Munich / Siemens AG), Michael Sammereier (TU Munich),
+Bernd Grobauer (Siemens AG), Alexander Pretschner (TU Munich).
+*4th ACM/IEEE International Conference on Automation of Software Test
+(AST 2023)*, 15–16 May 2023, Melbourne, Australia, co-located with ICSE 2023.
+arXiv:`2303.05901` [cs.SE]
+Artifact: `github.com/tum-i4/Better-Safe-Than-Sorry`
+Combinatorial testing plus machine learning to identify *breaking rules* —
+rules whose application breaks at least one system functionality — in CIS
+security-configuration guides.
+*Directly relevant to Section V-E, which adopts their term.*
 
 **[7] Holanda Rusu, Basso, Gamboni, Zambrino & Benini 2025** — *Experimenting
 With Security Compliance Checking Using ReFrame*
@@ -173,5 +180,4 @@ All entries above are now verified. Remaining, and none of it blocking:
   specific comparisons drawn in Section II-D.
 - **[10], [10a]** — read in full rather than from abstracts, if the Section V
   lifetime comparison is kept.
-- **[6]** Stöckle et al. (AST 2023) — full bibliographic record; currently
-  identified by title and venue only.
+All reference records are now complete.
