@@ -15,13 +15,14 @@ think, more useful: for those rules the project has not *demonstrated*
 correctness by the mechanism it uses everywhere else, and the consumer cannot
 tell which rules those are.
 
-The practical consequence falls unevenly, and Section IV-D says where. An
-organisation scanning against a CIS profile draws on a population where 2.0% to
-3.5% of rules lack negative evidence. The same organisation scanning the same
-systems against STIG or an ANSSI profile draws on one where the figure is three
-to nine times higher. Profile choice is usually made on regulatory grounds, with
-no reason to suspect it also selects a different standard of validation. It
-does.
+The practical consequence falls unevenly, and Section IV-D says where. A rule
+selected by six or more of a product's profiles lacks negative evidence 2.7% of
+the time; a rule selected by exactly one lacks it 18.5% of the time. An
+organisation scanning against a widely shared profile therefore draws on a
+substantially better validated population than one scanning against a narrow or
+bespoke profile, even on the same systems. Profile choice is usually made on
+regulatory grounds, with no reason to suspect it also selects a different
+standard of validation. It does.
 
 ## B. Where remediation effort is cheapest
 
@@ -37,11 +38,13 @@ should. Forty-two of the 44 occurrences are platform filtering, and they cluster
 dispatch rules filtered variously. A maintainer working through the PAM cluster
 alone would resolve a substantial fraction.
 
-**The audit family is the largest single untested area.** Forty-three of the 193
-rules covered on no product belong to it, the same 43 on both `fedora` and
-`rhel9`. These require scenarios to be written, which is real effort, but the
-concentration means the effort is targetable: one contributor familiar with
-`auditd` configuration could address the largest coverage gap in the project.
+**The audit cluster is the largest single untested area.** Forty-three of the
+193 rules covered on no product belong to it, all under one source directory and
+all selected by a single profile. These require scenarios to be written, which
+is real effort, but the concentration means the effort is targetable: one
+contributor familiar with `auditd` configuration could address the largest
+coverage gap in the project, and because the 43 are near-variants of one
+requirement, a scenario written for one is close to a scenario for several.
 
 **The 39 configuration-restricted rules need a design answer rather than
 effort.** We return to them in Section V-E.
@@ -204,7 +207,7 @@ al. and Krieger et al. apply. The natural next step is to run those methods
 against the rules this measurement identifies, rather than against a sample.
 
 Finally, the structural findings — gaps concentrating by subsystem, coverage
-tracking external scrutiny, validation removed by configuration where the
+tracking profile breadth, validation removed by configuration where the
 scenario would break the harness — are mechanisms rather than magnitudes. They
 are what we would expect to recur in other compliance corpora, and testing
 whether they do is the obvious continuation.

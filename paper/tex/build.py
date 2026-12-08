@@ -28,6 +28,24 @@ CITE = [
 ]
 
 def main():
+    # the abstract: generated from the markdown, not hand-held in main.tex
+    abs_md = open(os.path.join(SRC, 'section-0-abstract.md')).read()
+    abs_md = re.sub(r'^# Abstract\s*', '', abs_md).strip()
+    kw = ''
+    m = re.search(r'\*\*Keywords\.\*\*(.*)$', abs_md, flags=re.S)
+    if m:
+        kw = m.group(1).strip()
+        abs_md = abs_md[:m.start()].strip()
+    for pat, rep in CITE:
+        abs_md = re.sub(pat, rep, abs_md, flags=re.S)
+    open(os.path.join(HERE, 'abstract.md'), 'w').write(abs_md + '\n')
+    subprocess.run(['pandoc', '-f', 'markdown', '-t', 'latex', '--wrap=preserve',
+                    '--no-highlight', 'abstract.md', '-o', 'abstract.tex'],
+                   cwd=HERE, check=True)
+    if kw:
+        open(os.path.join(HERE, 'keywords.tex'), 'w').write(
+            '\\noindent\\textbf{Keywords:} ' + kw.replace('·', '\\textperiodcentered{}') + '\n')
+
     parts = []
     for fn in ORDER:
         t = open(os.path.join(SRC, fn)).read()

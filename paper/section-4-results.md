@@ -4,7 +4,8 @@ We organise results around four questions. RQ1 asks what proportion of the rules
 a product ships carry negative test evidence. RQ2 asks, where such evidence is
 absent, what accounts for its absence. RQ3 asks whether the same rule is covered
 consistently across products that ship it. RQ4 asks whether coverage varies with
-a rule's membership of a widely audited profile.
+how widely a rule is selected, or with its membership of a widely audited
+profile.
 
 All figures in Sections IV-A to IV-D are taken at content revision `63db46f8`.
 The `ubuntu2404` re-measurement at `d8ea2dafc` is reported in Section III-J and
@@ -147,12 +148,13 @@ oversight. Likewise the 14 `scenarios_disabled_by_config` pairs are five
 distinct rules, four of them `mount_option_*`. Across both causes, 39 pairs
 reduce to 13 distinct rules.
 
-We do not read this as oversight. The denied scenarios are precisely those that
-would remove a package from the system under test, and the affected rules
-include `package_openscap-scanner_installed`,
-`package_policycoreutils_installed` and `package_openssh-server_installed` —
-packages whose removal would plausibly disable the scanner, the policy
-infrastructure or the harness's own access to the machine. The restriction
+We do not read this as oversight. For six of the eight the denied scenarios are
+those that would remove a package from the system under test, including
+`package_openscap-scanner_installed`, `package_policycoreutils_installed` and
+`package_openssh-server_installed` — packages whose removal would plausibly
+disable the scanner, the policy infrastructure or the harness's own access to
+the machine. The remaining two would install an obsolete network service or
+enable a radio; Section V-E treats both. The restriction
 appears to resolve a genuine conflict between exercising a check and keeping the
 test environment viable.
 

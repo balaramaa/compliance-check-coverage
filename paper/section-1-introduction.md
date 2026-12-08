@@ -142,9 +142,10 @@ profile is externally audited — rather than random.
 3. **The first measurement** of negative-test coverage in ComplianceAsCode,
    across four products at one revision, with per-product, per-profile and
    cross-product results (Section IV).
-4. **A finding that coverage tracks profile prominence**, with a magnitude
-   (3× to 9×) that bears directly on how a compliance report should be read
-   (Section IV-D).
+4. **A finding that coverage tracks profile breadth**, monotonically from
+   18.5% of singly-selected rules lacking negative evidence to 2.7% of rules
+   selected by six or more profiles, together with evidence that the apparent
+   CIS advantage is largely this effect under another name (Section IV-D).
 5. **External validation by defect discovery.** The instrument's residual
    category, constructed to hold cases the classification could not explain,
    held exactly one rule across four products. That rule's two scenarios had
