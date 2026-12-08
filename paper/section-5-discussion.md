@@ -301,3 +301,39 @@ evidence distinguishing a check that works from one that has never been
 contradicted is absent for roughly one rule in ten, that its absence has
 structure, and that no artifact a consumer receives makes any of it visible.
 Each of those is addressable, and the last is nearly free.
+
+# VII. Declarations
+
+**Data availability.** All data and code supporting this study are publicly
+available at
+
+`https://github.com/balaramaa/compliance-check-coverage`
+
+The repository
+contains the measurement instrument, the four per-product result files in CSV,
+the corresponding summary outputs, and the analysis scripts that reproduce every
+figure and table reported here. Measurements were taken against
+ComplianceAsCode/content at commit `63db46f8`, with the `ubuntu2404`
+re-measurement of Section III-J at commit `d8ea2daf`. Both revisions are public,
+so every result is reproducible from a clean checkout. No restrictions apply.
+
+**Generative AI use.** The author used a large language model (Anthropic Claude)
+during this work: to assist in writing the measurement instrument and the
+analysis scripts, to draft and revise manuscript text, and to critique claims and
+surface errors in earlier drafts. The research question, the study design, the
+coverage definition and the interpretation of results are the author's. All
+measurements were executed by the author against the public revisions named
+above; every count, table and figure in this manuscript was verified against the
+instrument's output, and the author takes full responsibility for the content.
+
+**Competing interests.** The author declares no competing interests. The author
+has contributed patches to ComplianceAsCode/content, the project studied,
+including the correction arising from this work (pull request #15441), and has an
+open proposal to the project (issue #15437) that Section V-C cites. The author
+has no financial or employment relationship with the project, with Red Hat, or
+with the Center for Internet Security.
+
+**Funding.** No funding was received for this work.
+
+**Ethics approval.** Not applicable. This study analyses publicly available
+software artifacts and involves no human participants, animals, or personal data.
