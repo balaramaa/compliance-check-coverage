@@ -324,28 +324,3 @@ A classification that merely terminated in a catch-all would have recorded the
 rule as unexplained and said nothing further. That two independently computed
 labels disagreed is what localised the fault to the filename.
 
-## K. Threats to validity
-
-**Construct.** Our coverage predicate is the presence of at least one `.fail.sh`
-scenario. This measures whether negative evidence exists, not whether it is
-sufficient, nor whether the scenario passes when executed. We do not execute
-scenarios. A rule counted as covered may have inadequate negative evidence, so
-reported coverage is an upper bound.
-
-**Internal.** Availability counts rely on `definition_location` in the rendered
-rule JSON to locate a rule's source directory. Where that field is absent the
-instrument records zero local scenarios, which could misattribute a cause as
-`never_authored`. Template scenario counts are per template, not per rule
-instance, and the applicability filter may reduce the effective count for a
-particular rule; this affects cause attribution, not the headline coverage
-figure, which is derived from rendered output alone.
-
-**External.** Four products at one revision. Coverage is a property of a product
-at a point in time, and the figures reported should not be read as
-characterising the project generally or at other revisions. The measurement
-procedure, however, is revision-independent: the instrument takes a content root
-and a product identifier, and reproduces on any checkout.
-
-**Reproducibility.** The instrument, the four per-product CSVs and the
-corresponding summary outputs are available at
-`github.com/balaramaa/compliance-check-coverage`.

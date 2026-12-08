@@ -36,7 +36,7 @@ checks behind it have ever been run against the conditions they exist to detect.
 
 The research literature has largely treated the question as closed. Work on
 automating security-configuration guides states the assumption directly:
-Stockle et al. write that "the checking functionality is not in the focus of
+Stöckle et al. write that "the checking functionality is not in the focus of
 this paper, since SCAP already covers it" [ASE 2020]. Studies of configuration
 scanners — Eom et al. on Kubernetes misconfiguration detection [ISSTA 2026], Krieger
 et al. on scanner comparison [arXiv 2026] — construct external ground truth and measure
@@ -55,6 +55,28 @@ Scenarios reach a product by two paths — local scenarios under the rule, and
 templated scenarios rendered at build time — and both are then subject to
 applicability filtering that the source tree does not express. The set of
 scenarios that will actually execute for a product exists only after a build.
+
+## Research questions
+
+We ask four questions of the four products measured.
+
+**RQ1.** What proportion of the rules a product ships carry negative test
+evidence?
+
+**RQ2.** Where such evidence is absent, what accounts for its absence?
+
+**RQ3.** Is the same rule covered consistently across the products that ship
+it?
+
+**RQ4.** Does coverage vary with a rule's membership of a widely audited
+profile?
+
+RQ1 establishes the magnitude. RQ2 distinguishes rules for which no scenario
+was ever written from rules whose scenarios exist and do not reach the product,
+which differ in what it would cost to address them. RQ3 isolates the cases where
+a scenario demonstrably runs somewhere and does not run on a product that ships
+the same rule. RQ4 asks whether the gaps fall evenly, and is the question whose
+answer we did not anticipate.
 
 ## Findings
 

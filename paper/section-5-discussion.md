@@ -108,9 +108,13 @@ project, and the prediction is that validation effort in any compliance content
 will concentrate where external scrutiny concentrates. That is testable on other
 corpora, and we think it is the most portable finding here.
 
-It also suggests the differential is self-reinforcing. CIS coverage is good
-partly because CIS content is used; content that is used less is tested less,
-which is a reason to use it less.
+It also suggests the asymmetry persists rather than correcting itself. Attention
+follows use: the profiles most scanned against attract the most external
+scrutiny, and those scanned least attract least. Consumers cannot break that
+cycle by preferring better-validated content, because, as Section V-A notes,
+profile choice follows regulatory obligation rather than evidence quality. An
+organisation assessed against STIG is assessed against STIG. If the differential
+is to close, it closes from the project's side.
 
 ## E. An open problem: checks whose violation breaks the harness
 
@@ -140,7 +144,7 @@ idioms, one underlying conflict.
 ## F. Generalisability and limits
 
 The measurement covers four products of one project at one revision, and
-Section III-K states the threats in full. Three points bear on how far the
+Section V-G states the threats in full. Three points bear on how far the
 findings travel.
 
 The *procedure* is revision-independent and product-independent: it takes a
@@ -161,6 +165,32 @@ tracking external scrutiny, validation removed by configuration where the
 scenario would break the harness — are mechanisms rather than magnitudes. They
 are what we would expect to recur in other compliance corpora, and testing
 whether they do is the obvious continuation.
+
+## G. Threats to validity
+
+**Construct.** Our coverage predicate is the presence of at least one `.fail.sh`
+scenario. This measures whether negative evidence exists, not whether it is
+sufficient, nor whether the scenario passes when executed. We do not execute
+scenarios. A rule counted as covered may have inadequate negative evidence, so
+reported coverage is an upper bound.
+
+**Internal.** Availability counts rely on `definition_location` in the rendered
+rule JSON to locate a rule's source directory. Where that field is absent the
+instrument records zero local scenarios, which could misattribute a cause as
+`never_authored`. Template scenario counts are per template, not per rule
+instance, and the applicability filter may reduce the effective count for a
+particular rule; this affects cause attribution, not the headline coverage
+figure, which is derived from rendered output alone.
+
+**External.** Four products at one revision. Coverage is a property of a product
+at a point in time, and the figures reported should not be read as
+characterising the project generally or at other revisions. The measurement
+procedure, however, is revision-independent: the instrument takes a content root
+and a product identifier, and reproduces on any checkout.
+
+**Reproducibility.** The instrument, the four per-product CSVs and the
+corresponding summary outputs are available at
+`github.com/balaramaa/compliance-check-coverage`.
 
 # VI. Conclusion
 

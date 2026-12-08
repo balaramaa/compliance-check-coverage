@@ -133,7 +133,7 @@ measuring whether validating evidence exists rather than whether the check is
 correct. The two are complementary: ours identifies where correctness has never
 been demonstrated, and theirs could then be applied to those rules specifically.
 
-**Security configuration automation.** Stockle et al. automate the
+**Security configuration automation.** Stöckle et al. automate the
 implementation of Windows security-configuration guides, reporting 83% of rules
 implemented without manual effort and at least 97% implementation accuracy
 across 12 guides and 2,014 rules [ASE 2020]. Their unit is also the rule, but
