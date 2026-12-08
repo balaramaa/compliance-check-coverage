@@ -136,7 +136,7 @@ profile is externally audited — rather than random.
    product's own benchmark, and a coverage predicate justified by what each
    scenario kind can establish (Sections III-D, III-F).
 2. **An instrument** that computes coverage and attributes its absence to one of
-   five causes, reading rendered build artifacts, asserting four invariants at
+   four causes, reading rendered build artifacts, asserting four invariants at
    runtime, and reproducing from a content root and a product identifier
    (Sections III-E to III-H).
 3. **The first measurement** of negative-test coverage in ComplianceAsCode,

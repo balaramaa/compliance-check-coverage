@@ -191,8 +191,9 @@ Section III-J.
 
 ## H. Cause attribution
 
-Where a rule lacks negative evidence, the instrument assigns one of five causes,
-distinguishing *why* it is absent:
+Every selected rule receives exactly one of five causes. One of them,
+`has_negative_evidence`, marks a covered rule; the remaining four distinguish
+*why* negative evidence is absent:
 
 | Cause | Condition |
 | --- | --- |
