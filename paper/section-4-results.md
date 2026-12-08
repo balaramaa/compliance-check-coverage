@@ -130,6 +130,18 @@ renders. The rule ships with a test that confirms the check does not fire when
 the package is present, and no test that confirms it fires when the package is
 absent.
 
+The 23 pairs are **eight distinct rules**, each deny-listed on every product
+that ships it: `package_openssh-server_installed` and
+`service_bluetooth_disabled` on all four, `package_audit-libs_installed`,
+`package_openscap-scanner_installed` and `package_policycoreutils_installed` on
+three, and `package_crypto-policies_installed`,
+`package_openssh-clients_installed` and `package_talk-server_removed` on two.
+The repetition is not accidental duplication: the same editorial decision is
+recorded separately for each product, which makes it a policy rather than an
+oversight. Likewise the 14 `scenarios_disabled_by_config` pairs are five
+distinct rules, four of them `mount_option_*`. Across both causes, 39 pairs
+reduce to 13 distinct rules.
+
 We do not read this as oversight. The denied scenarios are precisely those that
 would remove a package from the system under test, and the affected rules
 include `package_openscap-scanner_installed`,
@@ -317,11 +329,13 @@ datastream distinguishes the two.
    evidence, varying by product; 9.6% across the four products measured.
 2. Seven in ten such rules have no scenario authored anywhere. Status and cause
    are tightly coupled: six combinations account for all 418 cases.
-3. Thirty-nine uncovered pairs result from explicit per-rule configuration
-   rather than platform applicability, and in 23 of them the configuration names
-   the negative scenarios by filename. The restriction has a plausible
-   justification — the denied scenarios would remove packages the test harness
-   depends on — but it is recorded nowhere in the shipped artifacts.
+3. Thirty-nine uncovered pairs — 13 distinct rules — result from explicit
+   per-rule configuration rather than platform applicability, and in 23 of them
+   (eight rules) the configuration names the negative scenarios by filename.
+   The restriction has a plausible justification: the denied scenarios would put
+   the system into a state a test environment should not enter, in six of the
+   eight by removing a package the harness depends on. It is recorded nowhere in
+   the shipped artifacts.
 4. Of 1,829 distinct rules, 193 are covered on no product that selects them and
    38 are covered on some products but not others. The latter class is almost
    entirely platform filtering and concentrates in PAM and audit-dispatch rules.

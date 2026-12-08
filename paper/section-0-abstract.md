@@ -28,9 +28,11 @@ products of ComplianceAsCode/content — the upstream of Red Hat's
 without negative test evidence, ranging from 4.9% to 13.6% by product. Seven in
 ten have no scenario authored anywhere; the remainder have scenarios that exist
 and do not reach the product. Thirty-nine arise from explicit per-rule
-configuration, and in 23 of those the configuration names the `.fail.sh` files
-by filename — these being the scenarios that would remove packages the test
-harness depends on, including the scanner itself. Across products, 193 of 1,829
+configuration, and in 23 of those — eight distinct rules, each deny-listed on
+every product shipping it — the configuration names the `.fail.sh` files by
+filename. These are scenarios that would put the system into a state a test
+environment should not enter: for six of the eight, removing a package the
+harness depends on, the scanner among them. Across products, 193 of 1,829
 distinct rules are covered nowhere and 38 are covered on some products but not
 others, the latter almost entirely platform filtering. Gaps concentrate by
 subsystem: 43 of the 193 belong to the audit configuration family. The strongest

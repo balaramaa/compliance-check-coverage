@@ -55,3 +55,22 @@ for p in F:
 print(f"  CIS      {ca:5} rules, {cu:3} uncovered  = {100*cu/ca:.1f}%")
 print(f"  non-CIS  {na:5} rules, {nu:3} uncovered  = {100*nu/na:.1f}%")
 print(f"  ratio    {(nu/na)/(cu/ca):.2f}x   (headline claim was 3-9x)")
+
+print("\n=== 5. Config-restricted: pairs vs distinct rules ===\n")
+named=[]; dis=[]
+for p in F:
+    for r in rows[p]:
+        if r['status']=='positive_only' and r['cause']=='config_restricted' \
+           and '.fail.sh' in r['deny_list']:
+            named.append((p, r['rule_id'], r['deny_list']))
+        if r['status']=='scenarios_disabled_by_config':
+            dis.append((p, r['rule_id']))
+nr={r for _,r,_ in named}; dr={r for _,r in dis}
+print(f"  deny-list names a .fail.sh : {len(named):3} pairs, {len(nr):2} distinct rules")
+print(f"  allow_templated: [none]    : {len(dis):3} pairs, {len(dr):2} distinct rules")
+print(f"  both causes                : {len(named)+len(dis)+2:3} pairs, {len(nr|dr):2} distinct rules")
+print("\n  rule                                       products  deny-list")
+for rule in sorted(nr):
+    ps=sorted(p for p,r,_ in named if r==rule)
+    d=next(d for _,r,d in named if r==rule)
+    print(f"  {rule[:40]:40} {len(ps):4}      {d}")

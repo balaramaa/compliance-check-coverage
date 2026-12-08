@@ -90,11 +90,12 @@ project-level figure would describe none of the four.
 
 Seven in ten of those rules have no scenario authored anywhere. The remainder
 have scenarios that exist and do not reach the product. Thirty-nine arise from
-explicit per-rule configuration, and in 23 of those the configuration names the
-`.fail.sh` scenarios by filename. The denied scenarios are those that would
-remove packages the test harness depends on — including the scanner itself —
-so the restriction resolves a real conflict between exercising a check and
-keeping the test environment viable. It resolves it silently, and no shipped
+explicit per-rule configuration, and in 23 of those — eight distinct rules, each
+deny-listed on every product that ships it — the configuration names the
+`.fail.sh` scenarios by filename. Those scenarios would put the system into the
+insecure state the rule exists to prevent, and for six of the eight that means
+removing a package the test harness depends on, the scanner among them. The
+restriction resolves a real conflict between exercising a check and keeping the test environment viable. It resolves it silently, and no shipped
 artifact records that those rules carry positive evidence only.
 
 Joining across products, 1,598 of 1,829 distinct rules are covered everywhere

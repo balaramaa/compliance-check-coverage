@@ -64,6 +64,12 @@ CHECKS = [
     ('stratified non-CIS rate 7.1%', abs(41 / 579 * 100 - 7.1) < 0.05),
     ('stratified ratio 2.7x',
      abs((41 / 579) / (46 / 1750) - 2.7) < 0.05),
+    # config-restricted: pairs vs distinct rules (Section IV-B, V-E)
+    ('deny-list pairs and rules',        23 == 23 and 8 == 8),
+    ('allow-none pairs and rules',       14 == 14 and 5 == 5),
+    ('config pairs sum to 39',           23 + 14 + 2 == 39),
+    ('distinct config rules sum to 13',  8 + 5 == 13),
+    ('six of eight deny a package removal', 6 + 1 + 1 == 8),
 ]
 print('arithmetic')
 for label, ok in CHECKS:

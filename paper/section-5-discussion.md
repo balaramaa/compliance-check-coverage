@@ -135,15 +135,30 @@ against it. If the gradient is to flatten, it flattens from the project's side.
 
 ## E. An open problem: checks whose violation breaks the harness
 
-The 23 rules whose `test_config.yml` names `.fail.sh` scenarios by filename
-deserve to be read as an engineering problem rather than an omission.
+The eight rules whose `test_config.yml` names `.fail.sh` scenarios by filename —
+23 product-rule pairs, since each is deny-listed on every product that ships it
+— deserve to be read as an engineering problem rather than an omission.
 
-The denied scenarios are those that remove a package from the system under test,
-and the affected rules include `package_openscap-scanner_installed`,
-`package_policycoreutils_installed` and `package_openssh-server_installed`.
+In each case the negative scenario requires putting the system into the insecure
+state the rule exists to prevent, and in these eight that state is one a test
+environment should not enter.
+
+For six of them the scenario would remove a package the harness depends on:
+`package_openscap-scanner_installed`, `package_policycoreutils_installed`,
+`package_openssh-server_installed`, `package_openssh-clients_installed`,
+`package_audit-libs_installed` and `package_crypto-policies_installed`, each
+denying `package-removed.fail.sh` and `package-installed-removed.fail.sh`.
 Exercising the negative case for "is the scanner installed?" requires removing
 the scanner. The scenario that would validate the check destroys the means of
 running it.
+
+The remaining two are a different difficulty with the same shape.
+`package_talk-server_removed` denies `package-installed.fail.sh`: validating it
+means installing an obsolete network service on the machine under test.
+`service_bluetooth_disabled` denies `service_enabled.fail.sh`: validating it
+means enabling a radio. Neither disables the harness, but both require
+deliberately creating a condition that is undesirable in a shared test
+environment for its own sake.
 
 The project's resolution — render the positive scenario, deny the negative ones
 — is defensible and may be the only practical choice within the current harness.
