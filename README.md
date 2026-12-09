@@ -81,7 +81,7 @@ Other contributions to the same project during this work:
 | [#15368](https://github.com/ComplianceAsCode/content/pull/15368) | merged `b2a9f47` | Same pattern in CIS AL2023 2.1.1 and CIS Fedora 2.3.1 |
 | [#15392](https://github.com/ComplianceAsCode/content/pull/15392) | merged `0bee746` | NIS rules for CIS Fedora controls 2.1.10 and 2.2.3 |
 
-All four merged into release 0.1.84.
+All four merged to the project's main branch and assigned to the 0.1.84 milestone.
 
 ## Reproducing
 
